@@ -12,6 +12,7 @@ public class AutoSniper {
     public double goalY = 0;
     public double goalX = 0;
     public final double goalZ = 0;
+    public final double goalDelta = 38;
     public final double highOfShooting = 0;
 
     public final double z = goalZ - highOfShooting;
@@ -47,11 +48,11 @@ public class AutoSniper {
     public void setAlliance(Alliance alliance) {
         switch (alliance) {
             case BLUE:
-                setGoalPos(0,0);
+                setGoalPos(84,52);
                 this.alliance = Alliance.BLUE;
                 break;
             case RED:
-                setGoalPos(0,0);
+                setGoalPos(57,52);
                 this.alliance = Alliance.RED;
                 break;
             case NONE:
@@ -61,7 +62,7 @@ public class AutoSniper {
 
     public void updateHiveCell(double y) {
         if (y>0) {
-            setGoalPos(goalX, goalY+20);
+            setGoalPos(goalX, goalY + goalDelta);
         } else {
             setGoalPos(goalX, goalY);
         }
@@ -74,11 +75,11 @@ public class AutoSniper {
             switch (alliance) {
                 case RED:
                     angleOfTurret = Math.toDegrees(Math.atan((goalY - (y + sY)) / (goalX - (x + sX))));
-                    target = -(Math.toDegrees(angleOfDrivetrain) - angleOfTurret) + 70;
+                    target = angleOfTurret - Math.toDegrees(angleOfDrivetrain);
                     break;
                 case BLUE:
                     angleOfTurret = 180 - Math.toDegrees(Math.atan((goalY - (y + sY)) / ((x + sX) - goalX)));
-                    target = -(Math.toDegrees(angleOfDrivetrain) - angleOfTurret) + 70;
+                    target = angleOfTurret - Math.toDegrees(angleOfDrivetrain);
                     break;
                 case NONE:
                     angleOfTurret = 0;
