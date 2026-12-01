@@ -65,6 +65,7 @@ public class Scheduler {
 
 
     public void run() {
+        schedule();
         Iterator<Command> iterator = scheduledCommands.iterator();
         while (iterator.hasNext()) {
             Command command = iterator.next();
@@ -76,7 +77,7 @@ public class Scheduler {
             }
 
         }
-        schedule();
+
     }
 
     private void removeRequirements(Command command) {
@@ -89,6 +90,10 @@ public class Scheduler {
 
     public boolean isScheduled(Command command) {
         return command != null && scheduledCommands.contains(command);
+    }
+
+    public boolean isPending(Command command){
+         return command!= null && schedulePending.contains(command);
     }
 
     private boolean haveConflicts(Command command) {
