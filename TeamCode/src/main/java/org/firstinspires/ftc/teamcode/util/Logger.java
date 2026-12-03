@@ -34,7 +34,7 @@ public class Logger implements AutoCloseable {
     }
     private void schedule(){
         Object ob = scheduleQueue.peek();
-        ob.
+
     }
 
     private static class ExceptionLog {
