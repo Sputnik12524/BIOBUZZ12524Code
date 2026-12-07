@@ -29,11 +29,5 @@ public class Constants {
         c.manualBrakeMode.set(true);
     });
 
-    public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
-        c.name.set("pinpoint");
-        c.xPodOffset.set(3.90555043858806);
-        c.yPodOffset.set(1.9908685759296567);
-        c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD); //PROBABLY REVERSED
-        c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
-    });
+
 }
