@@ -12,7 +12,7 @@ public class PartnerParkAuto extends LinearOpMode {
     private DcMotor rightFront;
     private DcMotor leftFront;
     private DcMotor rightBack;
-    /*здесь напишите названия ваших моторов как в конфигурации . */
+    /*здесь напишите названия ваших моторов как в конфигурации .*/
     String LEFT_FRONT = "leftFront";
     String LEFT_BACK = "leftBack";
     String RIGHT_FRONT = "rightFront";
@@ -28,25 +28,22 @@ public class PartnerParkAuto extends LinearOpMode {
     @Override
     public void runOpMode() {
 
-        // Initialize the drive system variables.
+        // создаем моторы.
         leftBack = hardwareMap.get(DcMotor.class, LEFT_BACK);
         rightFront = hardwareMap.get(DcMotor.class, RIGHT_FRONT);
         leftFront = hardwareMap.get(DcMotor.class, LEFT_FRONT);
         rightBack = hardwareMap.get(DcMotor.class, RIGHT_BACK);
 
-
+        // задаем направление моторов
         leftBack.setDirection(DcMotor.Direction.REVERSE);
         rightBack.setDirection(DcMotor.Direction.FORWARD);
         leftFront.setDirection(DcMotor.Direction.REVERSE);
         rightFront.setDirection(DcMotor.Direction.FORWARD);
 
-        // Send telemetry message to signify robot waiting;
-
-        // Wait for the game to start (driver presses START)
+        // ждем,пока драйвер нажмет на старт
         waitForStart();
         if (isStopRequested()) return;
 
-        // Step through each leg of the path, ensuring that the OpMode has not been stopped along the way.
 
         // Step 1:  ждем
         sleep(DELAY_S);
