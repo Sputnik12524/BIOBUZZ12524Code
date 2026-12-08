@@ -70,6 +70,7 @@ public class Shooter implements Subsystem {
         switch (state) {
             case IDLE:
                 setTargetVelo(0);
+                setPower(0);
                 setAdjusterPose(adjPose);
                 break;
             case SHOOTING_POWER:
@@ -109,11 +110,11 @@ public class Shooter implements Subsystem {
     }
 
     public void shootByVelo() {
-        shooterRight.setVelocity(targetVelo);
+        shooterRight.setVelocity(convertRPStoTPS(targetVelo));
     }
 
     public double getVelocityUpper() {
-        return shooterRight.getVelocity();
+        return convertTicksToRPS( shooterRight.getVelocity());
     }
 
     public double getVelocityLower() {
@@ -141,7 +142,7 @@ public class Shooter implements Subsystem {
     }
 
     public boolean isSpinUp() {
-        if (shooterRight.getVelocity() > targetVelo - DELTA_VELOCITY || shooterRight.getVelocity() < targetVelo + DELTA_VELOCITY) {
+        if (convertTicksToRPS(shooterRight.getVelocity()) > targetVelo - DELTA_VELOCITY ||convertTicksToRPS( shooterRight.getVelocity()) < targetVelo + DELTA_VELOCITY) {
             return true;
         } else {
             return false;

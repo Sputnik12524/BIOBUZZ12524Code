@@ -16,13 +16,13 @@ public class ShooterCommand implements Command {
     Robot robot;
 
 
-    public ShooterCommand(Shooter sh, Shooter.ShooterStates stateSh, Robot robot, Transfer tr) {
+    public ShooterCommand(Shooter sh, Shooter.ShooterStates stateSh, Robot robot) {
         this.robot = robot;
         this.sh = sh;
-        this.tr = tr;
+        this.tr = robot.tr;
         this.stateSh = stateSh;
 
-        requirements = Set.of(sh);
+        requirements = Set.of(sh, tr);
     }
 
     public void initialize() {
@@ -41,9 +41,9 @@ public class ShooterCommand implements Command {
     public int getPriority() {
         return 1;
     }
+
     public void execute() {
-        if (sh.isSpinUp()){
-           // robot.scheduler.addCommand(new TransferCommand(tr, Transfer.STATES.SHOOT));
+        if (sh.isSpinUp()) {
             tr.setState(Transfer.STATES.SHOOT);
         }
     }
