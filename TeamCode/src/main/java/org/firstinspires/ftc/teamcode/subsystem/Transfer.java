@@ -15,7 +15,7 @@ public class Transfer implements Subsystem {
     private final double OPEN = 1;
     private final double CLOSE = -1;
 
-    public enum STATES {IDLE, IN, OUT}
+    public enum STATES {IDLE, IN, OUT, SHOOT}
 
     STATES state = STATES.IDLE;
 
@@ -50,10 +50,13 @@ public class Transfer implements Subsystem {
                 break;
             case IN:
                 motor.setPower(POWER_IN);
-                openServo();
+                closeServo();
                 break;
             case OUT:
                 motor.setPower(POWER_OUT);
+                break;
+            case SHOOT:
+                motor.setPower(POWER_IN);
                 openServo();
                 break;
         }
