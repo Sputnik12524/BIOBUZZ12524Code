@@ -61,7 +61,7 @@ public class Transfer implements Subsystem {
 
     @Override
     public void stop() {
-        setState(STATES.IN);
+        setState(STATES.IDLE);
         motor.setPower(0);
     }
 

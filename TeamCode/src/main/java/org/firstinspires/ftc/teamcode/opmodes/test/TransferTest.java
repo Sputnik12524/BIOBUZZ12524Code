@@ -14,7 +14,7 @@ public class TransferTest extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        try {
+
             robot = new Robot(hardwareMap, gamepad1, gamepad2);
             bindings = new TransferBindings(robot);
             robot.init();
@@ -27,8 +27,6 @@ public class TransferTest extends LinearOpMode {
                 robot.update();
 
             }
-        } finally {
-            robot.stop();
-        }
+
     }
 }
