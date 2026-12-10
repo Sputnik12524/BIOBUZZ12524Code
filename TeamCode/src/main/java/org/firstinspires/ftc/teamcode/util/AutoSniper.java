@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.util;
 
+import com.qualcomm.robotcore.util.ElapsedTime;
+
 import org.firstinspires.ftc.teamcode.subsystem.Turret;
 
 public class AutoSniper {
@@ -18,6 +20,7 @@ public class AutoSniper {
     public final double z = goalZ - highOfShooting;
 
     public Alliance alliance = Alliance.NONE;
+    public ElapsedTime timer = new ElapsedTime();
 
     public double target = 0;
     public double angleOfTurret;
@@ -34,6 +37,9 @@ public class AutoSniper {
 
     final double ITM = 0.0254;
     final double g = 9.81;
+
+    public double xVPast = 0;
+    public double yVPast = 0;
 
     //--------------------------------------
     public AutoSniper(Turret turret) {
@@ -85,7 +91,7 @@ public class AutoSniper {
                     angleOfTurret = 0;
                     break;
             }
-            target = tt.angleNormalising(target);
+            target = tt.angleNormalisingInLimit(target);
             tt.turnByTarget(target);
 
         } else {
@@ -94,12 +100,16 @@ public class AutoSniper {
     }
 
 
-    public void continuousTurnTurretToGate(double x, double y, double angleOfDrivetrain) {
+    public void continuousTurnTurretToGate(double x, double y, double angleOfDrivetrain, double xV, double yV) {
         if (AIMING_ACTIVE) {
-           //Крутая формула с учетом скорости робота
+           double angleOfVelo = (yV - yVPast)/(xV - xVPast); //
+           angleOfTurret = Math.toDegrees(Math.atan((goalY - (y + sY) + (yV - yVPast)) / (goalX - (x + sX) + (xV - xVPast))));
+           target = angleOfTurret - angleOfDrivetrain; //
         } else {
             tt.turnByTarget(0);
         }
+        xVPast = x;
+        yVPast = y;
     }
 
 

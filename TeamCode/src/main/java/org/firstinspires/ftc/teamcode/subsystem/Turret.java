@@ -7,11 +7,12 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Turret implements Subsystem {
 
-    final CRServo ttServo;
+    final CRServo ttServoL;
+    final CRServo ttServoR;
     final AnalogInput enc;
     final DigitalChannel magneticSensor;
-    public enum STATES {MOVING_BY_LOCALIZATION, MOVING_BY_CAMERA, STOP}
-    STATES state = STATES.MOVING_BY_LOCALIZATION;
+    public enum STATES {MOVING_BY_LOCALIZATION_IN_LIMIT, MOVING_BY_LOCALIZATION_WITHOUT_LIMIT, STOP}
+    STATES state = STATES.MOVING_BY_LOCALIZATION_IN_LIMIT;
 
     double target = 0;
     double error = 0;
@@ -36,14 +37,15 @@ public class Turret implements Subsystem {
     boolean limitState = false;
 
     public Turret(HardwareMap hardwareMap) {
-        ttServo = hardwareMap.get(CRServo.class, "turret");
+        ttServoL = hardwareMap.get(CRServo.class, "turretL");
+        ttServoR = hardwareMap.get(CRServo.class, "turretR");
         enc = hardwareMap.get(AnalogInput.class, "encoderAxon");
         magneticSensor = hardwareMap.get(DigitalChannel.class, "magneticSensor");
     }
 
     public void init() {
         turnByTarget(0);
-        setState(STATES.MOVING_BY_LOCALIZATION);
+        setState(STATES.MOVING_BY_LOCALIZATION_IN_LIMIT);
     }
 
     public void setState(STATES state) {
@@ -52,14 +54,19 @@ public class Turret implements Subsystem {
 
     public void update() {
         switch (state) {
-            case MOVING_BY_LOCALIZATION:
+            case MOVING_BY_LOCALIZATION_IN_LIMIT:
                 error = target - getCurrentTurretDeg();
                 double power = error*kP;
 
                 turnInLimit(power);
                 break;
+            case MOVING_BY_LOCALIZATION_WITHOUT_LIMIT:
+                error = findNearestError(target - getCurrentTurretDeg());
+                turnWithoutLimit(error*kP);
+                break;
             case STOP:
-                ttServo.setPower(0);
+                ttServoL.setPower(0);
+                ttServoR.setPower(0);
                 break;
         }
     }
@@ -77,18 +84,26 @@ public class Turret implements Subsystem {
     public void turnInLimit(double power) {
         double pos = getCurrentTurretDeg();
         if (pos <= DEG_TURRET_LEFTMOST) {
-            ttServo.setPower(0);
+            ttServoL.setPower(0);
+            ttServoR.setPower(0);
             limitState = true;
         } else if (pos >= DEG_TURRET_RIGHTMOST) {
-            ttServo.setPower(0);
+            ttServoL.setPower(0);
+            ttServoR.setPower(0);
             limitState = true;
         } else {
-            ttServo.setPower(power);
+            ttServoL.setPower(power);
+            ttServoR.setPower(power);
             limitState = false;
         }
     }
+    public void turnWithoutLimit(double power) {
+        ttServoL.setPower(power);
+        ttServoR.setPower(power);
+        
+    }
 
-    public double angleNormalising(double targetNew) {
+    public double angleNormalisingInLimit(double targetNew) {
         double normTarget = targetNew;
         if (targetNew < DEG_TURRET_RIGHTMOST) {
             normTarget = targetNew + 360;
@@ -97,12 +112,25 @@ public class Turret implements Subsystem {
         }
         return normTarget;
     }
+    public double findNearestError(double e) {
+        double eA = 0;
+        if (e>=0) {
+            eA = e - 360;
+        } else {
+            eA = 360 - e;
+        }
+        if (Math.abs(eA) < Math.abs(e)) return eA;
+        else return e;
+    }
 
     public boolean inLimit() {
         return limitState;
     }
     public double getCurrentTurretDeg() {
         return (((enc.getVoltage() / V_MAX) / POS_SERVO_MAX) * DEG_SERVO_MAX) * GEAR_CONNECT;
+    }
+    public double getCurrentPosServo() {
+        return (((enc.getVoltage() / enc.getMaxVoltage()) / POS_SERVO_MAX));
     }
 
 }
