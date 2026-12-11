@@ -16,9 +16,9 @@ public class ShooterCommand implements Command {
     Robot robot;
 
 
-    public ShooterCommand(Shooter sh, Shooter.ShooterStates stateSh, Robot robot) {
+    public ShooterCommand(Robot robot, Shooter.ShooterStates stateSh) {
         this.robot = robot;
-        this.sh = sh;
+        this.sh = robot.sh;
         this.tr = robot.tr;
         this.stateSh = stateSh;
 

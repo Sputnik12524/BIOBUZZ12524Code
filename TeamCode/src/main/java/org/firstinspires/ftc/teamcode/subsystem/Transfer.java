@@ -21,10 +21,16 @@ public class Transfer implements Subsystem {
 
     private final DcMotorEx motor;
     private final Servo servo;
-    private final EventBus eventBus;
+    //private final EventBus eventBus;
+
+    public Transfer(HardwareMap hardwareMap) {
+        servo = hardwareMap.get(Servo.class, "transfer_servo");
+        motor = hardwareMap.get(DcMotorEx.class, "transfer");
+    }
+
 
     public Transfer(HardwareMap hardwareMap, EventBus eventBus) {
-        this.eventBus = eventBus;
+       // this.eventBus = eventBus;
         servo = hardwareMap.get(Servo.class, "transfer_servo");
         motor = hardwareMap.get(DcMotorEx.class, "transfer");
     }
