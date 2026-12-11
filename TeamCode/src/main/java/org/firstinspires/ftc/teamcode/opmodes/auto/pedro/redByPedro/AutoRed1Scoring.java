@@ -17,6 +17,7 @@ import com.pedropathing.paths.curves.bezier.BezierCurve;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.CoordinateStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "Red Scoring", group = "2")
@@ -43,6 +44,7 @@ public class AutoRed1Scoring extends LinearOpMode {
             follower.update();
             Scheduler.execute();
         }
+        CoordinateStorage.endPose = follower.pose();
     }
 
     private Command autoRoutine() {
