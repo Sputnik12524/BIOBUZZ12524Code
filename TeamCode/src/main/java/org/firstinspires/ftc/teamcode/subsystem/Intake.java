@@ -12,8 +12,8 @@ import org.firstinspires.ftc.teamcode.event.EventBus;
 public class Intake implements Subsystem {
     private final double POWER_IN = 1;
     private final double POWER_OUT = -1;
-    public static double POSITION_UPPER = 0;
-    public static double POSITION_LOWER = 1;
+    public static double POSITION_UPPER = 1;
+    public static double POSITION_LOWER = 0;
 
     public enum STATES {IDLE, IN, OUT, IN_FLOWERS}
 
@@ -35,8 +35,13 @@ public class Intake implements Subsystem {
         intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         setState(STATES.IDLE);
     }
-    public void setServoRampampamPose(double position) {
+
+    public void setServoPose(double position) {
         servo.setPosition(position);
+    }
+
+    public double getServoPose() {
+        return servo.getPosition();
     }
 
     public void stop() {
@@ -51,18 +56,19 @@ public class Intake implements Subsystem {
         switch (state) {
             case IDLE:
                 intake.setPower(0);
-                setServoRampampamPose(POSITION_UPPER);
+                setServoPose(POSITION_UPPER);
                 break;
             case IN:
+                setServoPose(POSITION_UPPER);
                 intake.setPower(POWER_IN);
-                setServoRampampamPose(POSITION_UPPER);
                 break;
             case OUT:
+                setServoPose(POSITION_UPPER);
                 intake.setPower(POWER_OUT);
                 break;
             case IN_FLOWERS:
+                setServoPose(POSITION_LOWER);
                 intake.setPower(POWER_IN);
-                setServoRampampamPose(POSITION_LOWER);
                 break;
 
         }

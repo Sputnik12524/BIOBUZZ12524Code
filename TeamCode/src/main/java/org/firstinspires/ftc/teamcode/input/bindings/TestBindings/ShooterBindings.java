@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.input.bindings.TestBindings;
 
 import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.command.commands.ShooterCommand;
+import org.firstinspires.ftc.teamcode.command.commands.ShootCommand;
 import org.firstinspires.ftc.teamcode.input.BindingMode;
 import org.firstinspires.ftc.teamcode.input.GamepadManager;
 import org.firstinspires.ftc.teamcode.input.Binding;
@@ -25,12 +25,12 @@ public class ShooterBindings extends Binding {
         bind(
                 gamepad.A,
                 BindingMode.TOGGLE,
-                () -> new ShooterCommand(robot.sh, Shooter.ShooterStates.SHOOTING_VELO)
+                () -> new ShootCommand(robot, Shooter.ShooterStates.SHOOTING_VELO)
         );
         bind(
                 gamepad.B,
                 BindingMode.TOGGLE,
-                () -> new ShooterCommand(robot.sh, Shooter.ShooterStates.SHOOTING_POWER)
+                () -> new ShootCommand(robot, Shooter.ShooterStates.SHOOTING_POWER)
         );
     }
 }

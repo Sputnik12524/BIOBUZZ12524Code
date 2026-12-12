@@ -19,7 +19,7 @@ public class Transfer implements Subsystem {
 
     STATES state = STATES.IDLE;
 
-    private final DcMotorEx motor;
+    public final DcMotorEx motor;
     private final Servo servo;
     //private final EventBus eventBus;
 
@@ -30,7 +30,7 @@ public class Transfer implements Subsystem {
 
 
     public Transfer(HardwareMap hardwareMap, EventBus eventBus) {
-       // this.eventBus = eventBus;
+        // this.eventBus = eventBus;
         servo = hardwareMap.get(Servo.class, "transfer_servo");
         motor = hardwareMap.get(DcMotorEx.class, "transfer");
     }
@@ -70,7 +70,7 @@ public class Transfer implements Subsystem {
 
     @Override
     public void stop() {
-        setState(STATES.IN);
+        setState(STATES.IDLE);
         motor.setPower(0);
     }
 
@@ -81,5 +81,12 @@ public class Transfer implements Subsystem {
 
     public void openServo() {
         servo.setPosition(OPEN);
+    }
+
+    public void setServoPose(double pose) {
+        servo.setPosition(pose);
+    }
+    public double getServoPose(){
+        return servo.getPosition();
     }
 }

@@ -25,12 +25,12 @@ public class IntakeBindings extends Binding {
         bind(
                 gamepad.A,
                 BindingMode.TOGGLE,
-                () -> new IntakeCommand(robot.in, Intake.STATES.IN)
+                () -> new IntakeCommand(robot, Intake.STATES.IN)
         );
         bind(
                 gamepad.B,
                 BindingMode.TOGGLE,
-                () -> new IntakeCommand(robot.in, Intake.STATES.OUT)
+                () -> new IntakeCommand(robot, Intake.STATES.OUT)
         );
     }
 }
