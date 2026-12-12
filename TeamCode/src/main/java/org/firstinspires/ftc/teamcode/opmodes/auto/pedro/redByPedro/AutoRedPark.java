@@ -10,6 +10,7 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.CoordinateStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import com.pedropathing.ivy.Scheduler;
@@ -42,6 +43,7 @@ public class AutoRedPark extends LinearOpMode {
             follower.update();
             Scheduler.execute();
         }
+        CoordinateStorage.endPose = follower.pose();
     }
 
     private Path goToPark() {

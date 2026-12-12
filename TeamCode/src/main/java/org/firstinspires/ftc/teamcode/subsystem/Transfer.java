@@ -15,16 +15,22 @@ public class Transfer implements Subsystem {
     private final double OPEN = 1;
     private final double CLOSE = -1;
 
-    public enum STATES {IDLE, IN, OUT}
+    public enum STATES {IDLE, IN, OUT, SHOOT}
 
     STATES state = STATES.IDLE;
 
     private final DcMotorEx motor;
     private final Servo servo;
-    private final EventBus eventBus;
+    //private final EventBus eventBus;
+
+    public Transfer(HardwareMap hardwareMap) {
+        servo = hardwareMap.get(Servo.class, "transfer_servo");
+        motor = hardwareMap.get(DcMotorEx.class, "transfer");
+    }
+
 
     public Transfer(HardwareMap hardwareMap, EventBus eventBus) {
-        this.eventBus = eventBus;
+       // this.eventBus = eventBus;
         servo = hardwareMap.get(Servo.class, "transfer_servo");
         motor = hardwareMap.get(DcMotorEx.class, "transfer");
     }
@@ -50,10 +56,13 @@ public class Transfer implements Subsystem {
                 break;
             case IN:
                 motor.setPower(POWER_IN);
-                openServo();
+                closeServo();
                 break;
             case OUT:
                 motor.setPower(POWER_OUT);
+                break;
+            case SHOOT:
+                motor.setPower(POWER_IN);
                 openServo();
                 break;
         }

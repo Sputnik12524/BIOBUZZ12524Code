@@ -12,15 +12,16 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.CoordinateStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name="Blue Park", group="blue")
+@Autonomous(name = "Blue Park", group = "blue")
 public class AutoBluePark extends LinearOpMode {
     Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
 
-    final Pose startPoseE1 = p.of(117,15,90);
-    Pose startPoseE4 = p.of(132,80,-90);
+    final Pose startPoseE1 = p.of(117, 15, 90);
+    Pose startPoseE4 = p.of(132, 80, -90);
     Pose startPoseE3 = p.of(132, 56, -90);
     final Pose parkPoseE1 = p.of(132, 20, 90);
     Pose parkPoseE43 = p.of(132, 48, -90);
@@ -33,11 +34,13 @@ public class AutoBluePark extends LinearOpMode {
 
         waitForStart();
         schedule(follow(follower, park()));
-        while(opModeIsActive()) {
+        while (opModeIsActive()) {
             follower.update();
             Scheduler.execute();
         }
+        CoordinateStorage.endPose = follower.pose();
     }
+
     private Path park() {
         return line(startPoseE1, parkPoseE1).constant(parkPoseE1);
     }

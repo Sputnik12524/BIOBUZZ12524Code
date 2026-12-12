@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -7,6 +8,7 @@ import org.firstinspires.ftc.teamcode.command.Scheduler;
 import org.firstinspires.ftc.teamcode.event.EventBus;
 import org.firstinspires.ftc.teamcode.event.ExceptionPolicy;
 import org.firstinspires.ftc.teamcode.input.GamepadManager;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
 import org.firstinspires.ftc.teamcode.subsystem.Shooter;
 import org.firstinspires.ftc.teamcode.subsystem.Intake;
@@ -20,6 +22,7 @@ public class Robot {
     List<Subsystem> subsystem = new ArrayList<>();
     public final Scheduler scheduler;
     public final DriveTrain dt;
+    public Follower follower;
     public final Shooter sh;
     public final Transfer tr;
     public final Intake in;
@@ -29,6 +32,7 @@ public class Robot {
     Coordinator coordinator;
 
     public Robot(HardwareMap hardwareMap, Gamepad rawGamepad1, Gamepad rawGamepad2) {
+        follower = Constants.create(hardwareMap);
         eventBus = new EventBus(ExceptionPolicy.PROPAGATE);
         gamepad1 = new GamepadManager(rawGamepad1);
         gamepad2 = new GamepadManager(rawGamepad2);
@@ -38,7 +42,7 @@ public class Robot {
         in = new Intake(hardwareMap, eventBus);
         tr = new Transfer(hardwareMap, eventBus);
       //  subsystem.add(tr);
-        subsystem.add(dt);
+      //  subsystem.add(dt);
      //   subsystem.add(sh);
      //   subsystem.add(in);
         coordinator = new Coordinator(eventBus, this);

@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.event.EventBus;
 
@@ -11,17 +12,21 @@ import org.firstinspires.ftc.teamcode.event.EventBus;
 public class Intake implements Subsystem {
     private final double POWER_IN = 1;
     private final double POWER_OUT = -1;
+    public static double POSITION_UPPER = 0;
+    public static double POSITION_LOWER = 1;
 
-    public enum STATES {IDLE, IN, OUT}
+    public enum STATES {IDLE, IN, OUT, IN_FLOWERS}
 
     STATES state = STATES.IDLE;
 
     private final DcMotorEx intake;
+    private Servo servo;
     EventBus eventBus;
 
     public Intake(HardwareMap hardwareMap, EventBus eventBus) {
         this.eventBus = eventBus;
         intake = hardwareMap.get(DcMotorEx.class, "intake");
+        servo = hardwareMap.get(Servo.class, "intakeServo");
     }
 
     public void init() {
@@ -29,6 +34,9 @@ public class Intake implements Subsystem {
         intake.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         setState(STATES.IDLE);
+    }
+    public void setServoRampampamPose(double position) {
+        servo.setPosition(position);
     }
 
     public void stop() {
@@ -43,12 +51,18 @@ public class Intake implements Subsystem {
         switch (state) {
             case IDLE:
                 intake.setPower(0);
+                setServoRampampamPose(POSITION_UPPER);
                 break;
             case IN:
                 intake.setPower(POWER_IN);
+                setServoRampampamPose(POSITION_UPPER);
                 break;
             case OUT:
                 intake.setPower(POWER_OUT);
+                break;
+            case IN_FLOWERS:
+                intake.setPower(POWER_IN);
+                setServoRampampamPose(POSITION_LOWER);
                 break;
 
         }
