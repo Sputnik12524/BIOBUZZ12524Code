@@ -10,10 +10,10 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.event.EventBus;
 
 public class Transfer implements Subsystem {
-    private final double POWER_IN = -1;
+    private final double POWER_IN = 1;
     private final double POWER_OUT = -1;
     private final double OPEN = 1;
-    private final double CLOSE = -1;
+    private final double CLOSE = 0;
 
     public enum STATES {IDLE, IN, OUT, SHOOT}
 
@@ -71,6 +71,7 @@ public class Transfer implements Subsystem {
     @Override
     public void stop() {
         setState(STATES.IDLE);
+        closeServo();
         motor.setPower(0);
     }
 

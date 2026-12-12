@@ -34,6 +34,7 @@ public class Intake implements Subsystem {
         intake.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         setState(STATES.IDLE);
+        setServoPose(POSITION_UPPER);
     }
 
     public void setServoPose(double position) {

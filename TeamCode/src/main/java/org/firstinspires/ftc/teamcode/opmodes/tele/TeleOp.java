@@ -16,16 +16,18 @@ public class TeleOp extends LinearOpMode {
     @Override
     public void runOpMode() {
         robot = new Robot(hardwareMap, gamepad1, gamepad2);
-       // binding = new TeleOpBindings(robot);
+        binding = new TeleOpBindings(robot);
         robot.init();
-       // binding.configure();
+       binding.configure();
         waitForStart();
         robot.scheduler.addCommand(new DriveByGamepadCommand(robot));
 
         while (opModeIsActive()) {
-            robot.tr.setState(Transfer.STATES.IN);
+            robot.updateInput();
+            binding.update();
             robot.update();
-            //binding.update();
+
         }
+
     }
 }
