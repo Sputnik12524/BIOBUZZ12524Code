@@ -10,16 +10,16 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.event.EventBus;
 
 public class Transfer implements Subsystem {
-    private final double POWER_IN = -1;
+    private final double POWER_IN = 1;
     private final double POWER_OUT = -1;
     private final double OPEN = 1;
-    private final double CLOSE = -1;
+    private final double CLOSE = 0;
 
     public enum STATES {IDLE, IN, OUT, SHOOT}
 
     STATES state = STATES.IDLE;
 
-    private final DcMotorEx motor;
+    public final DcMotorEx motor;
     private final Servo servo;
     //private final EventBus eventBus;
 
@@ -30,7 +30,7 @@ public class Transfer implements Subsystem {
 
 
     public Transfer(HardwareMap hardwareMap, EventBus eventBus) {
-       // this.eventBus = eventBus;
+        // this.eventBus = eventBus;
         servo = hardwareMap.get(Servo.class, "transfer_servo");
         motor = hardwareMap.get(DcMotorEx.class, "transfer");
     }
@@ -70,7 +70,8 @@ public class Transfer implements Subsystem {
 
     @Override
     public void stop() {
-        setState(STATES.IN);
+        setState(STATES.IDLE);
+        closeServo();
         motor.setPower(0);
     }
 
@@ -81,5 +82,12 @@ public class Transfer implements Subsystem {
 
     public void openServo() {
         servo.setPosition(OPEN);
+    }
+
+    public void setServoPose(double pose) {
+        servo.setPosition(pose);
+    }
+    public double getServoPose(){
+        return servo.getPosition();
     }
 }

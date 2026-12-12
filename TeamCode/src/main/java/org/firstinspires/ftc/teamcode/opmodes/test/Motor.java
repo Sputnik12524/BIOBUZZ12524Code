@@ -16,6 +16,7 @@ public class Motor extends LinearOpMode {
         while(opModeIsActive()) {
             if(gamepad1.a) {
                 motor.setPower(POWER);
+
             } else {
                 motor.setPower(0);
             }

@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.subsystem.Transfer;
 
 import java.util.Set;
 
-public class ShooterCommand implements Command {
+public class ShootCommand implements Command {
     private final Set<Subsystem> requirements;
     private final Shooter.ShooterStates stateSh;
     Shooter sh;
@@ -16,7 +16,7 @@ public class ShooterCommand implements Command {
     Robot robot;
 
 
-    public ShooterCommand(Robot robot, Shooter.ShooterStates stateSh) {
+    public ShootCommand(Robot robot, Shooter.ShooterStates stateSh) {
         this.robot = robot;
         this.sh = robot.sh;
         this.tr = robot.tr;
@@ -27,6 +27,7 @@ public class ShooterCommand implements Command {
 
     public void initialize() {
         sh.setState(stateSh);
+        tr.setState(Transfer.STATES.IDLE);
     }
 
     public void end(boolean interrupted) {
