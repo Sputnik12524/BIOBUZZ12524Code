@@ -25,12 +25,12 @@ public class ShooterBindings extends Binding {
         bind(
                 gamepad.A,
                 BindingMode.TOGGLE,
-                () -> new ShooterCommand(robot.sh, Shooter.ShooterStates.SHOOTING_VELO)
+                () -> new ShooterCommand(robot, Shooter.ShooterStates.SHOOTING_VELO)
         );
         bind(
                 gamepad.B,
                 BindingMode.TOGGLE,
-                () -> new ShooterCommand(robot.sh, Shooter.ShooterStates.SHOOTING_POWER)
+                () -> new ShooterCommand(robot, Shooter.ShooterStates.SHOOTING_POWER)
         );
     }
 }

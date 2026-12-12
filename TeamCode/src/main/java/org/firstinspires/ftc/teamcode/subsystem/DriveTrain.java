@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.event.EventBus;
 
 public class DriveTrain implements Subsystem {
     public static enum Directions {
-        LEFT, RIGHT
+        LEFT, RIGHT, FORWARD, BACK
     }
 
     public static double POSITION_FOR_SHOOT = 0.08; //При тесте подошло 0.08, но был 1 блокиратор. Нужен тест для второго
@@ -136,13 +136,25 @@ public class DriveTrain implements Subsystem {
         rightBack.setPower(0);
     }
 
-    public void moveForwardByCenti(double distance) {
+    public void moveForwardByCenti(double distance, Directions direction) {
         resetEncoders();
-        while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
-            leftFront.setPower(POWER);
-            leftBack.setPower(POWER);
-            rightFront.setPower(POWER);
-            rightBack.setPower(POWER);
+        switch (direction) {
+            case FORWARD:
+                while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
+                    leftFront.setPower(POWER);
+                    leftBack.setPower(POWER);
+                    rightFront.setPower(POWER);
+                    rightBack.setPower(POWER);
+                }
+                break;
+            case BACK:
+                while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
+                    leftFront.setPower(-POWER);
+                    leftBack.setPower(-POWER);
+                    rightFront.setPower(-POWER);
+                    rightBack.setPower(-POWER);
+                }
+                break;
         }
         stopMotors();
     }
@@ -186,7 +198,7 @@ public class DriveTrain implements Subsystem {
                 leftBack.setPower(POWER);
                 rightFront.setPower(-POWER);
                 rightBack.setPower(-POWER);
-                while(getHeading() <= degrees) ;
+                while (getHeading() <= degrees) ;
                 break;
         }
         stopMotors();

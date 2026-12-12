@@ -20,7 +20,7 @@ public class AutoPark extends LinearOpMode {
         dt.init();
         waitForStart();
         while (opModeIsActive()) {
-            dt.moveForwardByCenti(DISTANCE);
+            dt.moveForwardByCenti(DISTANCE, DriveTrain.Directions.FORWARD);
         }
     }
 }

@@ -15,12 +15,14 @@ import com.pedropathing.math.Vector2D;
 import com.pedropathing.paths.Path;
 import com.pedropathing.paths.curves.bezier.BezierCurve;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.CoordinateStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Red Scoring", group = "2")
+@Autonomous(name = "Red Scoring", group = "red")
+@Disabled
 public class AutoRed1Scoring extends LinearOpMode {
     Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();

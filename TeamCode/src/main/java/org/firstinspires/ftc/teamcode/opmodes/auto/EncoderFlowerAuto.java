@@ -1,0 +1,56 @@
+package org.firstinspires.ftc.teamcode.opmodes.auto;
+
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
+import org.firstinspires.ftc.teamcode.subsystem.Intake;
+import org.firstinspires.ftc.teamcode.subsystem.Shooter;
+import org.firstinspires.ftc.teamcode.subsystem.Transfer;
+
+@Autonomous(name = "Auto1Scoring with flowers nym", group = "0")
+public class EncoderFlowerAuto extends LinearOpMode {
+    public static double target = 50;
+    DriveTrain dt;
+    Shooter sh;
+    Transfer tr;
+    Intake in;
+    ElapsedTime timer;
+
+    public void runOpMode(){
+        dt = new DriveTrain(hardwareMap);
+        sh = new Shooter(hardwareMap);
+        tr = new Transfer(hardwareMap);
+        in = new Intake(hardwareMap);
+        timer = new ElapsedTime();
+
+        sh.setTargetVelo(target);
+
+        waitForStart();
+
+        if (isStopRequested()) return;
+
+        sh.shootByVelo();
+        dt.moveForwardByCenti(20, DriveTrain.Directions.FORWARD);
+        while (timer.seconds() <= 3){}
+        tr.openServo();
+        while (timer.seconds() <= 3){}
+        dt.moveSideByCenti(60, DriveTrain.Directions.LEFT);
+        dt.moveForwardByCenti(50, DriveTrain.Directions.FORWARD);
+        dt.rotateByEncoders(90, DriveTrain.Directions.LEFT);
+        in.lowerServo();
+        dt.moveForwardByCenti(25, DriveTrain.Directions.FORWARD);
+        in.gradIntake(Intake.Power.IN);
+        while (timer.seconds() <= 7){}
+        in.gradIntake(Intake.Power.STOP);
+        dt.moveForwardByCenti(10, DriveTrain.Directions.BACK);
+        in.catchServo();
+        dt.moveSideByCenti(120, DriveTrain.Directions.RIGHT);
+        dt.moveForwardByCenti(10, DriveTrain.Directions.FORWARD);
+
+
+
+    }
+
+}
