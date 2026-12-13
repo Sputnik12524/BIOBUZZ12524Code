@@ -16,17 +16,18 @@ public class DriveByGamepadCommand implements Command {
     DriveTrain dt;
     GamepadManager gamepad1;
     Set<Subsystem> set = new HashSet<>();
+    private final DriveTrain.DriveState state;
 
     public DriveByGamepadCommand(Robot robot) {
         this.dt = robot.dt;
+        this.state = dt.state;
         gamepad1 = robot.gamepad1;
         set = Set.of(dt);
-
     }
 
     @Override
     public void initialize() {
-
+        dt.setState(state);
     }
 
     @Override
@@ -40,14 +41,13 @@ public class DriveByGamepadCommand implements Command {
     }
 
     @Override
-    public int getPriority(){
+    public int getPriority() {
         return 80;
     }
 
     @Override
     public void execute() {
-        dt.setState(DriveTrain.DriveState.DRIVE);
-        dt.setNewTargetPower(-gamepad1.leftStickY(), gamepad1.leftStickX(), (gamepad1.rightTrigger() - gamepad1.leftTrigger()));
+        dt.setPower(-gamepad1.leftStickY(), gamepad1.leftStickX(), (gamepad1.rightTrigger() - gamepad1.leftTrigger()));
     }
 
     @Override

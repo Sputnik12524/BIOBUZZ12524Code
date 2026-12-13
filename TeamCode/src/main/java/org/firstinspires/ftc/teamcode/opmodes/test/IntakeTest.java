@@ -19,8 +19,9 @@ public class IntakeTest extends LinearOpMode {
 
         waitForStart();
         while (opModeIsActive()) {
-            robot.update();
+            robot.updateInput();
             bindings.update();
+            robot.update();
 
         }
     }

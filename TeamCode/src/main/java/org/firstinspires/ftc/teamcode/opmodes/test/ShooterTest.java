@@ -22,6 +22,7 @@ public class ShooterTest extends LinearOpMode {
 
         waitForStart();
         while (opModeIsActive()) {
+            robot.updateInput();
             robot.update();
             bindings.update();
             telemetry.addData("power", robot.sh.getPower());

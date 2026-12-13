@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystem;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -9,7 +10,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.event.EventBus;
 
-
+@Config
 public class Intake implements Subsystem {
     public static enum Power {
         IN, OUT, STOP
@@ -17,10 +18,10 @@ public class Intake implements Subsystem {
 
     private final double POWER_IN = 1;
     private final double POWER_OUT = -1;
-    public static double POSITION_UPPER = 1;
-    public static double POSITION_LOWER = 0;
+    public static double POSITION_UPPER = 0.53;
+    public static double POSITION_LOWER = 0.145;
 
-    public enum STATES {IDLE, IN, OUT, IN_FLOWERS}
+    public enum STATES {IDLE, IN, OUT, IN_FLOWER}
 
     STATES state = STATES.IDLE;
 
@@ -41,7 +42,6 @@ public class Intake implements Subsystem {
     }
 
     public void init() {
-        intake.setDirection(DcMotorSimple.Direction.REVERSE);
         intake.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         setState(STATES.IDLE);
@@ -79,16 +79,19 @@ public class Intake implements Subsystem {
                 setServoPose(POSITION_UPPER);
                 intake.setPower(POWER_OUT);
                 break;
-            case IN_FLOWERS:
-                setServoPose(POSITION_LOWER);
+            case IN_FLOWER:
+                switchOnFlower();
                 intake.setPower(POWER_IN);
                 break;
 
         }
     }
 
-    public void lowerServo() {
+    public void switchOnFlower() {
         servo.setPosition(POSITION_LOWER);
+    }
+    public void switchOffFlower() {
+        servo.setPosition(POSITION_UPPER);
     }
     public void catchServo(){
         servo.setPosition(POSITION_UPPER);

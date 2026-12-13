@@ -19,20 +19,18 @@ public class ShootCommand implements Command {
     public ShootCommand(Robot robot, Shooter.ShooterStates stateSh) {
         this.robot = robot;
         this.sh = robot.sh;
-        this.tr = robot.tr;
         this.stateSh = stateSh;
+        this.tr = robot.tr;
 
-        requirements = Set.of(sh, tr);
+        requirements = Set.of(sh);
     }
 
     public void initialize() {
         sh.setState(stateSh);
-        tr.setState(Transfer.STATES.IDLE);
     }
 
     public void end(boolean interrupted) {
         sh.stop();
-        tr.stop();
     }
 
     public Set<Subsystem> getRequirements() {
@@ -43,10 +41,9 @@ public class ShootCommand implements Command {
         return 1;
     }
 
-    public void execute() {
-        if (sh.isSpinUp()) {
-            tr.setState(Transfer.STATES.SHOOT);
-        }
-    }
+//    public void execute() {
+//        if (sh.isSpinUp()) {
+//        }
+//    }
 
 }

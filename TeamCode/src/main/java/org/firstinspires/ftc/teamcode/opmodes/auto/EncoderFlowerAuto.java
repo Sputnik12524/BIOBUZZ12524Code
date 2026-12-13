@@ -39,10 +39,10 @@ public class EncoderFlowerAuto extends LinearOpMode {
         dt.moveSideByCenti(60, DriveTrain.Directions.LEFT);
         dt.moveForwardByCenti(50, DriveTrain.Directions.FORWARD);
         dt.rotateByEncoders(90, DriveTrain.Directions.LEFT);
-        in.lowerServo();
+        in.switchOnFlower();
         dt.moveForwardByCenti(25, DriveTrain.Directions.FORWARD);
         in.gradIntake(Intake.Power.IN);
-        while (timer.seconds() <= 7){}
+        while (timer.seconds() <= 6){}
         in.gradIntake(Intake.Power.STOP);
         dt.moveForwardByCenti(10, DriveTrain.Directions.BACK);
         in.catchServo();

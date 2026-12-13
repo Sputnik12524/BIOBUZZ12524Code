@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subsystem;
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -17,10 +18,10 @@ public class Shooter implements Subsystem {
     public final DcMotorEx shooterRight;
     public final Servo angleAdjuster;
 
-    final VoltageSensor batteryVoltage;
+    VoltageSensor batteryVoltage;
 
     public static double targetVelo = 0;
-    public static double adjPose = 0;
+    public static double adjPose = 0; // max 0.285
     public static double POWER = 0.725;
     public static double VELOCITY = 52;
     public static double DELTA_VELOCITY = 4;
@@ -30,6 +31,7 @@ public class Shooter implements Subsystem {
 
     public static double POS_MAX = 0.54;
     public static double POS_MIN = 0.17;
+    HardwareMap hardwareMap;
 
     public static PIDFCoefficients pidfCoefficients = new PIDFCoefficients(1.4, 0, 0, 14.14);
 
@@ -42,6 +44,7 @@ public class Shooter implements Subsystem {
         angleAdjuster = hardwareMap.get(Servo.class, "adjuster");
 
         batteryVoltage = hardwareMap.voltageSensor.iterator().next();
+        this.hardwareMap = hardwareMap;
     }
 
     public Shooter(HardwareMap hardwareMap) {
@@ -49,6 +52,8 @@ public class Shooter implements Subsystem {
         angleAdjuster = hardwareMap.get(Servo.class, "adjuster");
 
         batteryVoltage = hardwareMap.voltageSensor.iterator().next();
+        shooterRight.setDirection(DcMotorSimple.Direction.REVERSE);
+        this.hardwareMap = hardwareMap;
     }
 
     @Override
@@ -77,6 +82,8 @@ public class Shooter implements Subsystem {
                 setAdjusterPose(adjPose);
                 break;
             case SHOOTING_VELO:
+                batteryVoltage = hardwareMap.voltageSensor.iterator().next();
+                setPIDFCoefficients(shooterRight, pidfCoefficients);
                 setTargetVelo(VELOCITY);
                 shootByVelo();
                 setAdjusterPose(adjPose);
@@ -147,5 +154,4 @@ public class Shooter implements Subsystem {
             return false;
         }
     }
-
 }

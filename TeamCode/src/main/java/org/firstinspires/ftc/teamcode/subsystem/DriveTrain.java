@@ -24,7 +24,7 @@ public class DriveTrain implements Subsystem {
 
     IMU imu;
 
-    public enum DriveState {IDLE, BLOCKER_FOR_SHOT, DRIVE}
+    public enum DriveState {IDLE, BLOCKER_FOR_SHOT, DRIVE, SLOW_DRIVE}
 
     public DriveState state = DriveState.IDLE;
     static final double PULSES = 537.7;
@@ -107,7 +107,10 @@ public class DriveTrain implements Subsystem {
 //                break;
 
             case DRIVE:
-                setPower(power_main, power_side, power_rotate);
+                multiplier = 1;
+                break;
+            case SLOW_DRIVE:
+                multiplier = 0.5;
                 break;
         }
     }

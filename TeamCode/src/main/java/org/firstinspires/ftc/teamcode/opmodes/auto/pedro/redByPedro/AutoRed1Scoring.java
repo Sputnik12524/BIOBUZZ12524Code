@@ -61,6 +61,6 @@ public class AutoRed1Scoring extends LinearOpMode {
     }
 
     public Path curvePath() {
-        return Paths.curve(startPose, controlPose, parkPose);
+        return Paths.curve( startPose, controlPose, parkPose);
     }
 }

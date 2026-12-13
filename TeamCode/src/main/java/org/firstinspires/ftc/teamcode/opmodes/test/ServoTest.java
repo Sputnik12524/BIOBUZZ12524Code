@@ -54,9 +54,9 @@ public class ServoTest extends LinearOpMode {
             }
             telemetry.addData("pose:", pose);
             if (state == Servo.INTAKE) {
-                telemetry.addData("poseIntake ", robot.in.getServoPose());
+                telemetry.addData("poseIntake ",  robot.in.getServoPose());
             } else if (state == Servo.TRANSFER) {
-                telemetry.addData("poseTransfer", robot.tr.getServoPose());
+                telemetry.addLine("poseTransfer");
             } else if (state == Servo.SHOOTER) {
                 telemetry.addData("poseAdjuster", robot.sh.getAdjusterPose());
             }

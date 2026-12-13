@@ -17,8 +17,10 @@ public class TransferBindings extends Binding {
     public void configure() {
         bind(robot.gamepad1.A, BindingMode.TOGGLE,
                 () -> new TransferCommand(robot.tr, Transfer.STATES.IN));
-        bind(robot.gamepad1.A, BindingMode.TOGGLE,
+        bind(robot.gamepad1.B, BindingMode.TOGGLE,
                 () -> new TransferCommand(robot.tr, Transfer.STATES.OUT));
+        bind(robot.gamepad1.dpadLeft, BindingMode.TOGGLE,
+                () -> new TransferCommand(robot.tr, Transfer.STATES.SHOOT));
     }
 
 }

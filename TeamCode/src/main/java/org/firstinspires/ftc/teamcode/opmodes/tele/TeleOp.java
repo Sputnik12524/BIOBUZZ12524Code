@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.opmodes.tele;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
@@ -8,7 +11,7 @@ import org.firstinspires.ftc.teamcode.input.bindings.TeleOpBindings;
 import org.firstinspires.ftc.teamcode.subsystem.Transfer;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group ="0")
-
+@Config
 public class TeleOp extends LinearOpMode {
     Robot robot;
     TeleOpBindings binding;
@@ -18,14 +21,21 @@ public class TeleOp extends LinearOpMode {
         robot = new Robot(hardwareMap, gamepad1, gamepad2);
         binding = new TeleOpBindings(robot);
         robot.init();
-       binding.configure();
+        binding.configure();
+        MultipleTelemetry t = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
+
         waitForStart();
         robot.scheduler.addCommand(new DriveByGamepadCommand(robot));
-
         while (opModeIsActive()) {
             robot.updateInput();
             binding.update();
             robot.update();
+
+
+            t.addData("Servo pose", robot.tr.getServoPos());
+            t.addData("Velocity", robot.sh.getVelocityUpper());
+            t.addData("Transfer", robot.tr.motor.getPower());
+            t.update();
 
         }
 

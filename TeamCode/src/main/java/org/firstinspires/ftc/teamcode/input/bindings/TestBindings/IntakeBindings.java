@@ -32,5 +32,10 @@ public class IntakeBindings extends Binding {
                 BindingMode.TOGGLE,
                 () -> new IntakeCommand(robot, Intake.STATES.OUT)
         );
+        bind(
+                gamepad.dpadDown,
+                BindingMode.TOGGLE,
+                () -> new IntakeCommand(robot, Intake.STATES.IN_FLOWER)
+        );
     }
 }
