@@ -46,13 +46,13 @@ public class TeleOpBindings extends Binding {
         bind(
                 robot.gamepad1.Y,
                 BindingMode.TOGGLE,
-                () -> new ShootCommand(robot, Shooter.ShooterStates.SHOOTING_POWER)
+                () -> new ShootCommand(robot, Shooter.ShooterStates.SHOOTING_VELO)
         );
 
         bind(
                 robot.gamepad1.dpadUp,
                 BindingMode.TOGGLE,
-                () -> new TransferCommand(robot.tr, Transfer.STATES.SHOOT)
+                () -> new TransferCommand(robot, Transfer.STATES.SHOOT)
         );
 
     }

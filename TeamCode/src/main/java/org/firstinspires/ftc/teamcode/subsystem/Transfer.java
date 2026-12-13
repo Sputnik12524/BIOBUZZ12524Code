@@ -100,4 +100,8 @@ public class Transfer implements Subsystem {
     public double getServoPos() {
         return servo.getPosition();
     }
+
+    public void setPowerIn(){
+        motor.setPower(POWER_IN);
+    }
 }

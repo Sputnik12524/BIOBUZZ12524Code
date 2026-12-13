@@ -167,18 +167,18 @@ public class DriveTrain implements Subsystem {
         switch (direction) {
             case LEFT:
                 while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
-                    leftFront.setPower(POWER);
-                    leftBack.setPower(-POWER);
-                    rightFront.setPower(-POWER);
-                    rightBack.setPower(POWER);
-                }
-                break;
-            case RIGHT:
-                while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
                     leftFront.setPower(-POWER);
                     leftBack.setPower(POWER);
                     rightFront.setPower(POWER);
                     rightBack.setPower(-POWER);
+                }
+                break;
+            case RIGHT:
+                while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
+                    leftFront.setPower(POWER);
+                    leftBack.setPower(-POWER);
+                    rightFront.setPower(-POWER);
+                    rightBack.setPower(POWER);
                 }
                 break;
         }
@@ -194,14 +194,14 @@ public class DriveTrain implements Subsystem {
                 leftBack.setPower(-POWER);
                 rightFront.setPower(POWER);
                 rightBack.setPower(POWER);
-                while (getHeading() >= degrees) ;
+                while (getHeading() <= degrees) ;
                 break;
             case RIGHT:
                 leftFront.setPower(POWER);
                 leftBack.setPower(POWER);
                 rightFront.setPower(-POWER);
                 rightBack.setPower(-POWER);
-                while (getHeading() <= degrees) ;
+                while (getHeading() >= degrees) ;
                 break;
         }
         stopMotors();

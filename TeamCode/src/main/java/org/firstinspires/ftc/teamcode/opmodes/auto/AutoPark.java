@@ -19,9 +19,8 @@ public class AutoPark extends LinearOpMode {
         dt = new DriveTrain(hardwareMap, robot.eventBus);
         dt.init();
         waitForStart();
-        while (opModeIsActive()) {
-            dt.moveForwardByCenti(DISTANCE, DriveTrain.Directions.FORWARD);
-        }
+        if (isStopRequested()) return;
+        dt.moveForwardByCenti(DISTANCE, DriveTrain.Directions.FORWARD);
     }
 }
 

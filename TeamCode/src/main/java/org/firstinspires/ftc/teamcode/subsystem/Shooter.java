@@ -21,9 +21,9 @@ public class Shooter implements Subsystem {
     VoltageSensor batteryVoltage;
 
     public static double targetVelo = 0;
-    public static double adjPose = 0; // max 0.285
+    public static double adjPose = 0.2; // max 0.285
     public static double POWER = 0.725;
-    public static double VELOCITY = 52;
+    public static double VELOCITY = 49.5;
     public static double DELTA_VELOCITY = 4;
     final double TICKS_PER_REV = 28;
     double RPS = 50;
@@ -33,7 +33,7 @@ public class Shooter implements Subsystem {
     public static double POS_MIN = 0.17;
     HardwareMap hardwareMap;
 
-    public static PIDFCoefficients pidfCoefficients = new PIDFCoefficients(1.4, 0, 0, 14.14);
+    public static PIDFCoefficients pidfCoefficients = new PIDFCoefficients(7, 0, 8, 15.5);
 
     public ShooterStates state = ShooterStates.IDLE;
     EventBus eventBus;
