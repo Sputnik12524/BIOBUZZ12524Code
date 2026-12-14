@@ -15,14 +15,14 @@ import org.firstinspires.ftc.teamcode.subsystem.Transfer;
 
 
 public class EncoderFlowerAuto extends LinearOpMode {
-    public static double target = 50;
+    public static double target = 49.5;
     DriveTrain dt;
     Shooter sh;
     Transfer tr;
     Intake in;
     ElapsedTime timer;
 
-    public void runOpMode(){
+    public void runOpMode() {
         dt = new DriveTrain(hardwareMap);
         sh = new Shooter(hardwareMap);
         tr = new Transfer(hardwareMap);
@@ -37,22 +37,21 @@ public class EncoderFlowerAuto extends LinearOpMode {
 
         sh.shootByVelo();
         dt.moveForwardByCenti(20, DriveTrain.Directions.FORWARD);
-        while (timer.seconds() <= 3){}
+        while (timer.seconds() <= 3) {}
         tr.openServo();
-        while (timer.seconds() <= 3){}
+        while (timer.seconds() <= 3) {}
         dt.moveSideByCenti(60, DriveTrain.Directions.LEFT);
         dt.moveForwardByCenti(50, DriveTrain.Directions.FORWARD);
         dt.rotateByEncoders(90, DriveTrain.Directions.LEFT);
         in.switchOnFlower();
         dt.moveForwardByCenti(25, DriveTrain.Directions.FORWARD);
         in.gradIntake(Intake.Power.IN);
-        while (timer.seconds() <= 6){}
+        while (timer.seconds() <= 6) {}
         in.gradIntake(Intake.Power.STOP);
         dt.moveForwardByCenti(10, DriveTrain.Directions.BACK);
         in.catchServo();
         dt.moveSideByCenti(120, DriveTrain.Directions.RIGHT);
         dt.moveForwardByCenti(10, DriveTrain.Directions.FORWARD);
-
 
 
     }

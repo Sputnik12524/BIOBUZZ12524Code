@@ -7,14 +7,15 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 @TeleOp
 public class Motor extends LinearOpMode {
     public static double POWER = 1;
+
     @Override
-    public void runOpMode(){
+    public void runOpMode() {
         DcMotor motor = hardwareMap.get(DcMotor.class, "motor");
 
         waitForStart();
 
-        while(opModeIsActive()) {
-            if(gamepad1.a) {
+        while (opModeIsActive()) {
+            if (gamepad1.a) {
                 motor.setPower(POWER);
 
             } else {

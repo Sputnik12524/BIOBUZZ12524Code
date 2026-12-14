@@ -12,8 +12,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class SlothTest extends LinearOpMode {
     Servo servo;
 
-    public static double POSITION_OPEN = 1;
-    public static double POSITION_CLOSE = 0;
+    public static final double POSITION_OPEN = 1;
+    public static final double POSITION_CLOSE = 0;
 
 
     public void runOpMode() {

@@ -598,12 +598,6 @@ class HeadingBraking extends TuningOpMode<List<Double>> {
                 power = POWERS[iteration];
             }
 
-//            if (state != State.DONE) {
-//                double voltage = voltageSensor.getVoltage();
-//                double duty = state == State.BRAKE ? -brakingPower * direction: power * direction;
-//                double appliedVoltage = voltage * duty;
-//            }
-
             switch (state) {
                 case DRIVE: {
                     if (timer.seconds() > 2) {

@@ -11,7 +11,6 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
-import com.pedropathing.math.Vector2D;
 import com.pedropathing.paths.Path;
 import com.pedropathing.paths.curves.bezier.BezierCurve;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -37,7 +36,6 @@ public class AutoRed1Scoring extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
         BezierCurve curve = new BezierCurve(startPose, controlPose, parkPose);
-        Vector2D point = curve.get(0.5);
         Scheduler.reset();
 
         waitForStart();
@@ -61,6 +59,6 @@ public class AutoRed1Scoring extends LinearOpMode {
     }
 
     public Path curvePath() {
-        return Paths.curve( startPose, controlPose, parkPose);
+        return Paths.curve(startPose, controlPose, parkPose);
     }
 }

@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.command;
 import org.firstinspires.ftc.teamcode.input.BindingMode;
 import org.firstinspires.ftc.teamcode.input.ButtonHandler;
 
-import java.util.Objects;
 import java.util.function.Supplier;
 
 public final class CommandBindings {

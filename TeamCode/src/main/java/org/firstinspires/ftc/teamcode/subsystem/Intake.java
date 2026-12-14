@@ -3,16 +3,14 @@ package org.firstinspires.ftc.teamcode.subsystem;
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.event.EventBus;
 
 @Config
 public class Intake implements Subsystem {
-    public static enum Power {
+    public enum Power {
         IN, OUT, STOP
     }
 
@@ -26,7 +24,7 @@ public class Intake implements Subsystem {
     STATES state = STATES.IDLE;
 
     private final DcMotorEx intake;
-    private Servo servo;
+    private final Servo servo;
     EventBus eventBus;
 
     public Intake(HardwareMap hardwareMap, EventBus eventBus) {
@@ -90,10 +88,12 @@ public class Intake implements Subsystem {
     public void switchOnFlower() {
         servo.setPosition(POSITION_LOWER);
     }
+
     public void switchOffFlower() {
         servo.setPosition(POSITION_UPPER);
     }
-    public void catchServo(){
+
+    public void catchServo() {
         servo.setPosition(POSITION_UPPER);
     }
 

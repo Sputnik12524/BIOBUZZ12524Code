@@ -10,13 +10,13 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.event.EventBus;
 
 public class DriveTrain implements Subsystem {
-    public static enum Directions {
+    public enum Directions {
         LEFT, RIGHT, FORWARD, BACK
     }
 
     public static double POSITION_FOR_SHOOT = 0.08; //При тесте подошло 0.08, но был 1 блокиратор. Нужен тест для второго
     public static double POSITION_FOR_REMOVAL = 0;
-    public static double POWER = .5;
+    final static double POWER = .5;
     public static double multiplier = 1;
     public double power_main = 1;
     public double power_rotate = 1;
@@ -34,9 +34,9 @@ public class DriveTrain implements Subsystem {
     public final DcMotorEx rightFront;
     public final DcMotorEx rightBack;
 
-    //    public final Servo blockerFront;
-//    public final Servo blockerBack;
-//     EventBus eventBus;
+    /*   public final Servo blockerFront;
+    public final Servo blockerBack;
+    EventBus eventBus; */
     public DriveTrain(HardwareMap hardwareMap) {
         leftFront = hardwareMap.get(DcMotorEx.class, "leftFront");
         leftBack = hardwareMap.get(DcMotorEx.class, "leftBack");

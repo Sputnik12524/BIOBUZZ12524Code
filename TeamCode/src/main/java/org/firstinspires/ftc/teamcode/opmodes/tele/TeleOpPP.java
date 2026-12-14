@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.command.commands.DriveByGamepadCommand;
 import org.firstinspires.ftc.teamcode.input.bindings.TeleOpBindings;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@TeleOp(name = "TeleOp Pedro slomaetca", group = "1")
+@TeleOp(name = "TeleOp Pedro", group = "1")
 public class TeleOpPP extends LinearOpMode {
     Robot robot;
     TeleOpBindings bindings;

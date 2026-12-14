@@ -1,24 +1,20 @@
 package org.firstinspires.ftc.teamcode.util;
 
 
-import org.firstinspires.ftc.teamcode.R;
 import org.firstinspires.ftc.teamcode.command.Command;
 
 import org.firstinspires.ftc.teamcode.event.RobotEvent;
 
-import java.io.BufferedReader;
+
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.io.RandomAccessFile;
 import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
@@ -178,7 +174,7 @@ public class Logger implements AutoCloseable {
                 }
 
 
-                if(System.nanoTime() - lastFlush > 500000000L){
+                if (System.nanoTime() - lastFlush > 500000000L) {
                     allWriter.flush();
                     commandWriter.flush();
                     eventWriter.flush();

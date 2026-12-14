@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode.subsystem;
+
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -120,11 +121,7 @@ public class Shooter implements Subsystem {
     }
 
     public double getVelocityUpper() {
-        return convertTicksToRPS( shooterRight.getVelocity());
-    }
-
-    public double getVelocityLower() {
-        return 0.0;
+        return convertTicksToRPS(shooterRight.getVelocity());
     }
 
     public double getPower() {
@@ -148,7 +145,7 @@ public class Shooter implements Subsystem {
     }
 
     public boolean isSpinUp() {
-        if (convertTicksToRPS(shooterRight.getVelocity()) > targetVelo - DELTA_VELOCITY ||convertTicksToRPS( shooterRight.getVelocity()) < targetVelo + DELTA_VELOCITY) {
+        if (convertTicksToRPS(shooterRight.getVelocity()) > targetVelo - DELTA_VELOCITY || convertTicksToRPS(shooterRight.getVelocity()) < targetVelo + DELTA_VELOCITY) {
             return true;
         } else {
             return false;

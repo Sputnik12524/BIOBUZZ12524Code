@@ -5,7 +5,6 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.subsystem.Shooter;
 
 @TeleOp(name = "ServoTest", group = "test")
 @Config
@@ -14,8 +13,8 @@ public class ServoTest extends LinearOpMode {
 
     Servo state;
     Robot robot;
-    public static double POS_MIN = 0;
-    public static double POS_MAX = 1;
+    public static final double POS_MIN = 0;
+    public static final double POS_MAX = 1;
 
     double pose = 0;
 
@@ -23,11 +22,10 @@ public class ServoTest extends LinearOpMode {
         robot = new Robot(hardwareMap, gamepad1, gamepad2);
 
 
-
         waitForStart();
         boolean WasPressed = false;
         while (!WasPressed) {
-            telemetry.addLine("A - IntakeServo" + '\n' + "B - TransferServo" + '\n'+ "X - Adjuster");
+            telemetry.addLine("A - IntakeServo" + '\n' + "B - TransferServo" + '\n' + "X - Adjuster");
             telemetry.update();
             if (gamepad1.aWasPressed()) {
                 state = Servo.INTAKE;
@@ -54,7 +52,7 @@ public class ServoTest extends LinearOpMode {
             }
             telemetry.addData("pose:", pose);
             if (state == Servo.INTAKE) {
-                telemetry.addData("poseIntake ",  robot.in.getServoPose());
+                telemetry.addData("poseIntake ", robot.in.getServoPose());
             } else if (state == Servo.TRANSFER) {
                 telemetry.addLine("poseTransfer");
             } else if (state == Servo.SHOOTER) {

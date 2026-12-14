@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.command.commands;
 
-import com.qualcomm.robotcore.hardware.Gamepad;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.command.Command;
@@ -8,7 +7,6 @@ import org.firstinspires.ftc.teamcode.input.GamepadManager;
 import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
 import org.firstinspires.ftc.teamcode.subsystem.Subsystem;
 
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 

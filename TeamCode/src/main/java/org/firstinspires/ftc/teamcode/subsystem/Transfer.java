@@ -9,13 +9,13 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.event.EventBus;
+
 @Config
 public class Transfer implements Subsystem {
     private final double POWER_IN = 1;
     private final double POWER_OUT = -1;
 
     private final Servo servo;
-
 
 
     private final double OPEN = 0.63;
@@ -86,6 +86,7 @@ public class Transfer implements Subsystem {
         motor.setPower(0);
         closeServo();
     }
+
     public void closeServo() {
         servo.setPosition(CLOSE);
     }
@@ -93,7 +94,8 @@ public class Transfer implements Subsystem {
     public void openServo() {
         servo.setPosition(OPEN);
     }
-    public void setServoPose(double pos){
+
+    public void setServoPose(double pos) {
         servo.setPosition(pos);
     }
 
@@ -101,7 +103,7 @@ public class Transfer implements Subsystem {
         return servo.getPosition();
     }
 
-    public void setPowerIn(){
+    public void setPowerIn() {
         motor.setPower(POWER_IN);
     }
 }
