@@ -151,4 +151,7 @@ public class Shooter implements Subsystem {
             return false;
         }
     }
+
+    public double getTargetVelo(){return targetVelo;}
+
 }
