@@ -5,6 +5,7 @@ import org.firstinspires.ftc.teamcode.command.commands.DriveTrainCommand;
 import org.firstinspires.ftc.teamcode.command.commands.IntakeCommand;
 import org.firstinspires.ftc.teamcode.command.commands.TestCommand.ShootCommand;
 import org.firstinspires.ftc.teamcode.command.commands.TestCommand.TransferCommand;
+import org.firstinspires.ftc.teamcode.command.commands.ShooterVeloChange;
 import org.firstinspires.ftc.teamcode.input.Binding;
 import org.firstinspires.ftc.teamcode.input.BindingMode;
 import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
@@ -54,5 +55,11 @@ public class TeleOpBindings extends Binding {
                 () -> new TransferCommand(robot, Transfer.STATES.SHOOT)
         );
 
+        bind(robot.gamepad1.X, BindingMode.TOGGLE,
+                () -> new ShootCommand(robot, Shooter.ShooterStates.SHOOTING_VELO));
+        bind(robot.gamepad1.rightBumper, BindingMode.PRESS,
+                () -> new ShooterVeloChange(robot,1));
+        bind(robot.gamepad1.leftBumper, BindingMode.PRESS,
+                () -> new ShooterVeloChange(robot,-1));
     }
 }
