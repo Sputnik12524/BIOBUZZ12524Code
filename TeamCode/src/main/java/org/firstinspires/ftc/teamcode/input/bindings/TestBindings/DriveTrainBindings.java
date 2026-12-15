@@ -24,12 +24,12 @@ public class DriveTrainBindings extends Binding {
         bind(
                 gamepad.X,
                 BindingMode.TOGGLE,
-                () -> new DriveTrainCommand(robot.dt, DriveTrain.DriveState.IDLE)
+                () -> new DriveTrainCommand(robot, DriveTrain.DriveState.IDLE)
         );
         bind(
                 gamepad.Y,
                 BindingMode.TOGGLE,
-                () -> new DriveTrainCommand(robot.dt, DriveTrain.DriveState.BLOCKER_FOR_SHOT)
+                () -> new DriveTrainCommand(robot, DriveTrain.DriveState.BLOCKER_FOR_SHOT)
         );
 
     }

@@ -28,6 +28,10 @@ public class EncoderFlowerAuto extends LinearOpMode {
         tr = new Transfer(hardwareMap);
         in = new Intake(hardwareMap);
         timer = new ElapsedTime();
+        dt.init();
+        in.init();
+        sh.init();
+        tr.init();
 
         sh.setTargetVelo(target);
 
@@ -37,17 +41,20 @@ public class EncoderFlowerAuto extends LinearOpMode {
 
         sh.shootByVelo();
         dt.moveForwardByCenti(20, DriveTrain.Directions.FORWARD);
-        while (timer.seconds() <= 3) {}
+        timer.reset();
+        while (timer.seconds() <= 3);
         tr.openServo();
-        while (timer.seconds() <= 3) {}
+        timer.reset();
+        while (timer.seconds() <= 3);
         dt.moveSideByCenti(60, DriveTrain.Directions.LEFT);
         dt.moveForwardByCenti(50, DriveTrain.Directions.FORWARD);
         dt.rotateByEncoders(90, DriveTrain.Directions.LEFT);
         in.switchOnFlower();
         dt.moveForwardByCenti(25, DriveTrain.Directions.FORWARD);
-        in.gradIntake(Intake.Power.IN);
-        while (timer.seconds() <= 6) {}
-        in.gradIntake(Intake.Power.STOP);
+        in.moveIntake(Intake.Power.IN);
+        timer.reset();
+        while (timer.seconds() <= 6);
+        in.moveIntake(Intake.Power.STOP);
         dt.moveForwardByCenti(10, DriveTrain.Directions.BACK);
         in.catchServo();
         dt.moveSideByCenti(120, DriveTrain.Directions.RIGHT);
