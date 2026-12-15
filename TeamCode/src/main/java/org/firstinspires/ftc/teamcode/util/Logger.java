@@ -26,6 +26,7 @@ public class Logger implements AutoCloseable {
     private static final long startTime = System.nanoTime();
     private volatile boolean running = true;
     private final ArrayBlockingQueue<Log> scheduleQueue = new ArrayBlockingQueue<>(10000);
+    private final Object lock = new Object();
     private final Thread loggerThread;
     long lastFlush = System.nanoTime();
 
@@ -55,7 +56,7 @@ public class Logger implements AutoCloseable {
         }
 
         public String getLog() {
-            return "[ " + timestamp + " ]" + " Class:" + aClass;
+            return "[ " + timestamp + " ]" + " Class:" + aClass.getSimpleName();
         }
     }
 
@@ -142,12 +143,21 @@ public class Logger implements AutoCloseable {
         ) {
 
             while (!scheduleQueue.isEmpty() || running) {
-                Log log = null;
+                Log log;
                 try {
                     log = scheduleQueue.poll(75, TimeUnit.MILLISECONDS);
                 } catch (InterruptedException e) {
                     continue;
                 }
+
+                if (System.nanoTime() - lastFlush > 500000000L) {
+                    allWriter.flush();
+                    commandWriter.flush();
+                    eventWriter.flush();
+                    exceptionWriter.flush();
+                    lastFlush = System.nanoTime();
+                }
+
                 if (log == null) continue;
 
                 String content = log.getLog();
@@ -173,14 +183,6 @@ public class Logger implements AutoCloseable {
 
                 }
 
-
-                if (System.nanoTime() - lastFlush > 500000000L) {
-                    allWriter.flush();
-                    commandWriter.flush();
-                    eventWriter.flush();
-                    exceptionWriter.flush();
-                    lastFlush = System.nanoTime();
-                }
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -201,27 +203,33 @@ public class Logger implements AutoCloseable {
 
     public void logCommand(Command command, CommandState state, Class<?> aClass) {
         CommandLog log = new CommandLog(command, state, aClass);
-        scheduleQueue.add(log);
+        add(log);
     }
 
     public void logException(Exception exception, Class<?> aClass) {
         ExceptionLog log = new ExceptionLog(exception, aClass);
-        scheduleQueue.add(log);
+        add(log);
     }
 
     public void logEvent(RobotEvent event, Class<?> aClass) {
         EventLog log = new EventLog(event, aClass);
-        scheduleQueue.add(log);
+        add(log);
 
     }
 
     public void logPose(Class<?> aClass, double x, double y, double heading) {
         PoseLog log = new PoseLog(aClass, x, y, heading);
-        scheduleQueue.add(log);
+        add(log);
     }
 
     private static long getTimestamp() {
         return (System.nanoTime() - startTime) / 1000000L;
+    }
+
+    private void add(Log log) {
+        synchronized (lock) {
+            if (running) scheduleQueue.offer(log);
+        }
     }
 
 

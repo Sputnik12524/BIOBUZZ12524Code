@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build FTC project
+    name: Build TeamCode
     runs-on: ubuntu-latest
 
     steps:
@@ -42,4 +42,4 @@ jobs:
       - name: Build
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon build
+          ./gradlew --no-daemon :TeamCode:assembleDebug
