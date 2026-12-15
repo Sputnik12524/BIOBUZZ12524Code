@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.input.bindings.TestBindings.ShooterBindings;
+import org.firstinspires.ftc.teamcode.util.LogPolicy;
 
 
 @TeleOp(name = "Shooter Power Test", group = "test")
@@ -15,13 +16,14 @@ public class ShooterTest extends LinearOpMode {
     ShooterBindings bindings;
 
     public void runOpMode() {
-        robot = new Robot(hardwareMap, gamepad1, gamepad2);
+        robot = new Robot(hardwareMap, gamepad1, gamepad2, LogPolicy.ALL);
         bindings = new ShooterBindings(robot, robot.gamepad1);
         robot.init();
         bindings.configure();
 
         waitForStart();
         while (opModeIsActive()) {
+            robot.updateInput();
             robot.update();
             bindings.update();
             telemetry.addData("power", robot.sh.getPower());

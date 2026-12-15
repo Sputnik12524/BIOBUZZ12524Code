@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.command;
 
 import org.firstinspires.ftc.teamcode.subsystem.Subsystem;
+import org.firstinspires.ftc.teamcode.util.LogPolicy;
+import org.firstinspires.ftc.teamcode.util.Logger;
 
 import java.util.ArrayDeque;
 import java.util.HashMap;
@@ -12,19 +14,28 @@ import java.util.Queue;
 import java.util.Set;
 
 public class Scheduler {
+    private Logger logger;
+    private LogPolicy policy;
     private final HashSet<Command> conflicts = new HashSet<>(); // ради оптимизации
     private final Set<Command> scheduledCommands = new LinkedHashSet<>();
     private final Map<Subsystem, Command> requirementsMap = new HashMap<>();
     private final Queue<Command> schedulePending = new ArrayDeque<>();
     private boolean wasInterrupted = false;
 
-     void cancel(Command command) {
+    public Scheduler(Logger logger, LogPolicy policy) {
+        this.logger = logger;
+        this.policy = policy;
+    }
+
+    void cancel(Command command) {
         if (command == null) return;
         schedulePending.removeIf(command::equals);
         if (!scheduledCommands.remove(command)) return;
         removeRequirements(command);
         wasInterrupted = true;
         command.end(true);
+        if (policy == LogPolicy.ALL)
+            logger.logCommand(command, Logger.CommandState.INTERRUPTED, this.getClass());
         wasInterrupted = false;
 
     }
@@ -39,7 +50,7 @@ public class Scheduler {
     }
 
     public void addCommand(Command command) {
-        if(wasInterrupted) return;
+        if (wasInterrupted) return;
         schedulePending.add(command);
     }
 
@@ -49,7 +60,11 @@ public class Scheduler {
         schedulePending.clear();
         while (!queue.isEmpty()) {
             Command command = queue.poll();
-            if (isScheduled(command) || !haveConflicts(command)) continue;
+            if (isScheduled(command) || !haveConflicts(command)) {
+                if (policy == LogPolicy.ALL)
+                    logger.logCommand(command, Logger.CommandState.REJECTED, this.getClass());
+                continue;
+            }
 
             for (Command deleteCommand : conflicts) {
                 cancel(deleteCommand);
@@ -59,24 +74,40 @@ public class Scheduler {
             for (Subsystem requirement : command.getRequirements()) {
                 requirementsMap.put(requirement, command);
             }
-            command.initialize();
+
+            try {
+                command.initialize();
+            } catch (Exception e) {
+                logger.logException(e, this.getClass());
+
+                if(policy == LogPolicy.ALL)logger.logCommand(command, Logger.CommandState.INTERRUPTED, this.getClass());
+                cancel(command);
+                continue;
+            }
+            if (policy == LogPolicy.ALL)
+                logger.logCommand(command, Logger.CommandState.SCHEDULED, this.getClass());
+
+
         }
     }
 
 
     public void run() {
+        schedule();
         Iterator<Command> iterator = scheduledCommands.iterator();
         while (iterator.hasNext()) {
             Command command = iterator.next();
             command.execute();
             if (command.isFinished()) {
                 removeRequirements(command);
+                if (policy == LogPolicy.ALL)
+                    logger.logCommand(command, Logger.CommandState.FINISHED, this.getClass());
                 iterator.remove();
                 command.end(false);
             }
 
         }
-        schedule();
+
     }
 
     private void removeRequirements(Command command) {
@@ -89,6 +120,10 @@ public class Scheduler {
 
     public boolean isScheduled(Command command) {
         return command != null && scheduledCommands.contains(command);
+    }
+
+    public boolean isPending(Command command) {
+        return command != null && schedulePending.contains(command);
     }
 
     private boolean haveConflicts(Command command) {

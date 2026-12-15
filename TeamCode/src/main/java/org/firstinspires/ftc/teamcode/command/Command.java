@@ -22,7 +22,7 @@ public interface Command {
         return 0;
     }
 
-    default boolean canInterrupt(){
+    default boolean canInterrupt() {
         return true;
     }
 }

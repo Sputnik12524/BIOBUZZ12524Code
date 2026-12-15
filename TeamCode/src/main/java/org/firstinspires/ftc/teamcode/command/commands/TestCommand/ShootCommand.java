@@ -1,22 +1,22 @@
-package org.firstinspires.ftc.teamcode.command.commands;
+package org.firstinspires.ftc.teamcode.command.commands.TestCommand;
 
+import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.command.Command;
 import org.firstinspires.ftc.teamcode.subsystem.Shooter;
 import org.firstinspires.ftc.teamcode.subsystem.Subsystem;
-import org.firstinspires.ftc.teamcode.subsystem.Transfer;
 
 import java.util.Set;
 
-public class ShooterCommand implements Command {
+public class ShootCommand implements Command {
     private final Set<Subsystem> requirements;
     private final Shooter.ShooterStates stateSh;
     Shooter sh;
-    Transfer tr;
+    Robot robot;
 
-    public ShooterCommand(Shooter sh, Shooter.ShooterStates stateSh) {
-        this.sh = sh;
+    public ShootCommand(Robot robot, Shooter.ShooterStates stateSh) {
+        this.robot = robot;
+        this.sh = robot.sh;
         this.stateSh = stateSh;
-
         requirements = Set.of(sh);
     }
 
@@ -32,7 +32,4 @@ public class ShooterCommand implements Command {
         return requirements;
     }
 
-    public int getPriority() {
-        return 1;
-    }
 }

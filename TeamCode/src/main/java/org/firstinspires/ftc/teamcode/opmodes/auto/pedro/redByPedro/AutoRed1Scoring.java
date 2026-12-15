@@ -11,15 +11,17 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
-import com.pedropathing.math.Vector2D;
 import com.pedropathing.paths.Path;
 import com.pedropathing.paths.curves.bezier.BezierCurve;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.util.CoordinateStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Red Scoring", group = "2")
+@Autonomous(name = "Red Scoring", group = "red")
+@Disabled
 public class AutoRed1Scoring extends LinearOpMode {
     Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
@@ -34,7 +36,6 @@ public class AutoRed1Scoring extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
         BezierCurve curve = new BezierCurve(startPose, controlPose, parkPose);
-        Vector2D point = curve.get(0.5);
         Scheduler.reset();
 
         waitForStart();
@@ -43,6 +44,7 @@ public class AutoRed1Scoring extends LinearOpMode {
             follower.update();
             Scheduler.execute();
         }
+        CoordinateStorage.endPose = follower.pose();
     }
 
     private Command autoRoutine() {

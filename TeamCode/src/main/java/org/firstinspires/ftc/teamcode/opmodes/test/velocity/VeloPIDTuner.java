@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmodes.test.velocity;
+
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
@@ -15,9 +16,9 @@ import org.firstinspires.ftc.teamcode.subsystem.Shooter;
 
 
 @Config
-@TeleOp (name = "VeloPID Tuner", group = "4")
+@TeleOp(name = "VeloPID Tuner", group = "4")
 public class VeloPIDTuner extends LinearOpMode {
-    public static PIDFCoefficients MOTOR_VELO_PID_SHOOTERS = new PIDFCoefficients(10, 0, 19, 15.5); //10 0 19 16
+    public static PIDFCoefficients MOTOR_VELO_PID_SHOOTERS = new PIDFCoefficients(7, 0, 8, 15.5); //10 0 19 16
 
     private final FtcDashboard dashboard = FtcDashboard.getInstance();
 
@@ -62,7 +63,7 @@ public class VeloPIDTuner extends LinearOpMode {
         while (!isStopRequested() && opModeIsActive()) {
             double targetVelo = tuningController.update();
             myMotor.setVelocity(targetVelo);
-         //   myMotor1.setVelocity(targetVelo);
+            //   myMotor1.setVelocity(targetVelo);
 
             telemetry.addData("targetVelocity", targetVelo);
 

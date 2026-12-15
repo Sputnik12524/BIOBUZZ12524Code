@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.event;
 
+import org.firstinspires.ftc.teamcode.util.LogPolicy;
+import org.firstinspires.ftc.teamcode.util.Logger;
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -8,20 +11,23 @@ import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class EventBus {
+    private final Logger logger;
+    private final LogPolicy logPolicy;
     private final Object lock = new Object();
     private final Deque<RobotEvent> waiting = new ArrayDeque<>();
     private final List<Registration<?>> clientList = new CopyOnWriteArrayList<>();
 
-    ExceptionPolicy policy;
 
-    public EventBus(ExceptionPolicy policy) {
-        this.policy = Objects.requireNonNull(policy, "bus");
+    public EventBus(Logger logger, LogPolicy logPolicy) {
+        this.logger = logger;
+        this.logPolicy = logPolicy;
     }
 
 
     public void publish(RobotEvent event) {
         synchronized (lock) {
             waiting.addLast(event);
+            if (logPolicy == LogPolicy.ALL) logger.logEvent(event, EventBus.class);
         }
     }
 
@@ -50,7 +56,7 @@ public class EventBus {
                         waiting.addFirst(list.get(j));
                     }
                 }
-                throw e;
+                if (logPolicy == LogPolicy.ALL) logger.logException(e, this.getClass());
             }
         }
 
@@ -63,8 +69,7 @@ public class EventBus {
             try {
                 registration.invoke(event);
             } catch (RuntimeException e) {
-                //логируем
-                if (policy == ExceptionPolicy.PROPAGATE) throw e ;
+                throw e;
             }
 
         }

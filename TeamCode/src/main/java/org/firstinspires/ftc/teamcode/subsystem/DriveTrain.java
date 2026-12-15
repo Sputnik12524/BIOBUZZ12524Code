@@ -4,19 +4,27 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.IMU;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.teamcode.event.EventBus;
 
 public class DriveTrain implements Subsystem {
+    public enum Directions {
+        LEFT, RIGHT, FORWARD, BACK
+    }
 
     public static double POSITION_FOR_SHOOT = 0.08; //При тесте подошло 0.08, но был 1 блокиратор. Нужен тест для второго
     public static double POSITION_FOR_REMOVAL = 0;
-    public static double POWER = .5;
+    final static double POWER = .5;
     public static double multiplier = 1;
     public double power_main = 1;
     public double power_rotate = 1;
     public double power_side = 1;
 
-    public enum DriveState {IDLE, BLOCKER_FOR_SHOT, DRIVE}
+    IMU imu;
+
+    public enum DriveState {IDLE, BLOCKER_FOR_SHOT, DRIVE, SLOW_DRIVE}
 
     public DriveState state = DriveState.IDLE;
     static final double PULSES = 537.7;
@@ -25,29 +33,33 @@ public class DriveTrain implements Subsystem {
     public final DcMotorEx leftBack;
     public final DcMotorEx rightFront;
     public final DcMotorEx rightBack;
-    public final Servo blockerFront;
+
+    /*   public final Servo blockerFront;
     public final Servo blockerBack;
-
-
+    EventBus eventBus; */
     public DriveTrain(HardwareMap hardwareMap) {
         leftFront = hardwareMap.get(DcMotorEx.class, "leftFront");
         leftBack = hardwareMap.get(DcMotorEx.class, "leftBack");
         rightFront = hardwareMap.get(DcMotorEx.class, "rightFront");
         rightBack = hardwareMap.get(DcMotorEx.class, "rightBack");
-        blockerFront = hardwareMap.get(Servo.class, "blockerServoFront");
-        blockerBack = hardwareMap.get(Servo.class, "blockerServoBack");
+        imu = hardwareMap.get(IMU.class, "imu");
+    }
+
+    public DriveTrain(HardwareMap hardwareMap, EventBus eventBus) {
+        // this.eventBus = eventBus;
+        leftFront = hardwareMap.get(DcMotorEx.class, "leftFront");
+        leftBack = hardwareMap.get(DcMotorEx.class, "leftBack");
+        rightFront = hardwareMap.get(DcMotorEx.class, "rightFront");
+        rightBack = hardwareMap.get(DcMotorEx.class, "rightBack");
+        imu = hardwareMap.get(IMU.class, "imu");
+        //        blockerFront = hardwareMap.get(Servo.class, "blockerServoFront");
+//        blockerBack = hardwareMap.get(Servo.class, "blockerServoBack");
     }
 
     public void init() {
-        leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        leftBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        rightFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        rightBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        imu.resetYaw();
 
-        leftFront.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        leftBack.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        rightFront.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        rightBack.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        resetEncoders();
 
         leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
         leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -63,32 +75,46 @@ public class DriveTrain implements Subsystem {
     }
 
 
-
     public void stop() {
         setState(DriveState.IDLE);
     }
 
+    public void resetEncoders() {
+        leftFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        leftBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightFront.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightBack.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
+        leftBack.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rightBack.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        rightFront.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        leftFront.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+    }
 
     @Override
     public void update() {
         switch (state) {
-            case IDLE:
-                stopMotors();
-                blockerFront.setPosition(POSITION_FOR_REMOVAL);
-                blockerBack.setPosition(POSITION_FOR_REMOVAL);
-                break;
-
-            case BLOCKER_FOR_SHOT:
-                stopMotors();
-                blockerFront.setPosition(POSITION_FOR_SHOOT);
-                blockerBack.setPosition(POSITION_FOR_SHOOT);
-                break;
+//            case IDLE:
+//                stopMotors();
+//                blockerFront.setPosition(POSITION_FOR_REMOVAL);
+//                blockerBack.setPosition(POSITION_FOR_REMOVAL);
+//                break;
+//
+//            case BLOCKER_FOR_SHOT:
+//                stopMotors();
+//                blockerFront.setPosition(POSITION_FOR_SHOOT);
+//                blockerBack.setPosition(POSITION_FOR_SHOOT);
+//                break;
 
             case DRIVE:
-                setPower(power_main, power_side, power_rotate);
+                multiplier = 1;
+                break;
+            case SLOW_DRIVE:
+                multiplier = 0.5;
                 break;
         }
     }
+
     public void setNewTargetPower(double newMain, double newSide, double newRotate) {
         power_main = newMain;
         power_side = newSide;
@@ -112,17 +138,81 @@ public class DriveTrain implements Subsystem {
         rightFront.setPower(0);
         rightBack.setPower(0);
     }
-    public void moveForwardByCenti(double distance) {
-        while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
-            leftFront.setPower(POWER);
-            leftBack.setPower(POWER);
-            rightFront.setPower(POWER);
-            rightBack.setPower(POWER);
+
+    public void moveForwardByCenti(double distance, Directions direction) {
+        resetEncoders();
+        switch (direction) {
+            case FORWARD:
+                while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
+                    leftFront.setPower(POWER);
+                    leftBack.setPower(POWER);
+                    rightFront.setPower(POWER);
+                    rightBack.setPower(POWER);
+                }
+                break;
+            case BACK:
+                while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
+                    leftFront.setPower(-POWER);
+                    leftBack.setPower(-POWER);
+                    rightFront.setPower(-POWER);
+                    rightBack.setPower(-POWER);
+                }
+                break;
         }
         stopMotors();
     }
+
+    public void moveSideByCenti(double distance, Directions direction) {
+        resetEncoders();
+        switch (direction) {
+            case LEFT:
+                while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
+                    leftFront.setPower(-POWER);
+                    leftBack.setPower(POWER);
+                    rightFront.setPower(POWER);
+                    rightBack.setPower(-POWER);
+                }
+                break;
+            case RIGHT:
+                while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
+                    leftFront.setPower(POWER);
+                    leftBack.setPower(-POWER);
+                    rightFront.setPower(-POWER);
+                    rightBack.setPower(POWER);
+                }
+                break;
+        }
+
+        stopMotors();
+    }
+
+    public void rotateByEncoders(double degrees, Directions direction) {
+        resetEncoders();
+        switch (direction) {
+            case LEFT:
+                leftFront.setPower(-POWER);
+                leftBack.setPower(-POWER);
+                rightFront.setPower(POWER);
+                rightBack.setPower(POWER);
+                while (getHeading() <= degrees) ;
+                break;
+            case RIGHT:
+                leftFront.setPower(POWER);
+                leftBack.setPower(POWER);
+                rightFront.setPower(-POWER);
+                rightBack.setPower(-POWER);
+                while (getHeading() >= degrees) ;
+                break;
+        }
+        stopMotors();
+    }
+
     public double centiToPulses(double distance) {
         return distance * PULSES / (Math.PI * WHEEL_DIAMETER);
+    }
+
+    public double getHeading() {
+        return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
     }
 
 }
