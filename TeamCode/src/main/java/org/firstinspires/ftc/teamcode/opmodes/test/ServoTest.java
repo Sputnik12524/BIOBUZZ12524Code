@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.util.LogPolicy;
 
 @TeleOp(name = "ServoTest", group = "test")
 @Config
@@ -19,7 +20,7 @@ public class ServoTest extends LinearOpMode {
     double pose = 0;
 
     public void runOpMode() {
-        robot = new Robot(hardwareMap, gamepad1, gamepad2);
+        robot = new Robot(hardwareMap, gamepad1, gamepad2, LogPolicy.ALL);
 
 
         waitForStart();

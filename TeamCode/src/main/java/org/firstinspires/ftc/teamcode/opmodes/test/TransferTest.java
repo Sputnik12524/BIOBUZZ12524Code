@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.input.bindings.TestBindings.TransferBindings;
+import org.firstinspires.ftc.teamcode.util.LogPolicy;
 
 
 @TeleOp(name = "Transfer Test", group = "test")
@@ -15,7 +16,7 @@ public class TransferTest extends LinearOpMode {
     @Override
     public void runOpMode() {
         try {
-            robot = new Robot(hardwareMap, gamepad1, gamepad2);
+            robot = new Robot(hardwareMap, gamepad1, gamepad2, LogPolicy.ALL);
             bindings = new TransferBindings(robot);
             robot.init();
             bindings.configure();

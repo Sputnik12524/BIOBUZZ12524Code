@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.command.commands.DriveByGamepadCommand;
 import org.firstinspires.ftc.teamcode.input.bindings.TeleOpBindings;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.util.LogPolicy;
 
 @TeleOp(name = "TeleOp Pedro", group = "1")
 public class TeleOpPP extends LinearOpMode {
@@ -19,7 +20,7 @@ public class TeleOpPP extends LinearOpMode {
 
     public void runOpMode() {
         follower = Constants.create(hardwareMap);
-        robot = new Robot(hardwareMap, gamepad1, gamepad2);
+        robot = new Robot(hardwareMap, gamepad1, gamepad2, LogPolicy.ALL);
         bindings = new TeleOpBindings(robot);
         robot.init();
         bindings.configure();

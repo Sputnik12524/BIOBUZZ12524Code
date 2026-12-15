@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.command.commands.DriveByGamepadCommand;
 import org.firstinspires.ftc.teamcode.input.bindings.TeleOpBindings;
+import org.firstinspires.ftc.teamcode.util.LogPolicy;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group ="0")
 @Config
@@ -17,7 +18,7 @@ public class TeleOp extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        robot = new Robot(hardwareMap, gamepad1, gamepad2);
+        robot = new Robot(hardwareMap, gamepad1, gamepad2, LogPolicy.ALL);
         binding = new TeleOpBindings(robot);
         robot.init();
         binding.configure();

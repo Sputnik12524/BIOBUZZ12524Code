@@ -19,7 +19,7 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
 public class Logger implements AutoCloseable {
-    public enum CommandState {SCHEDULED, INITIALIZED, FINISHED, INTERRUPTED, REJECTED}
+    public enum CommandState {SCHEDULED, FINISHED, INTERRUPTED, REJECTED}
 
     File sessionDirectory;
 

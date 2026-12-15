@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
+import org.firstinspires.ftc.teamcode.util.LogPolicy;
 
 @Autonomous(name = "AutoPark", group = "0")
 
@@ -15,7 +16,7 @@ public class AutoPark extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        robot = new Robot(hardwareMap, gamepad1, gamepad2);
+        robot = new Robot(hardwareMap, gamepad1, gamepad2, LogPolicy.ALL);
         dt = new DriveTrain(hardwareMap, robot.eventBus);
         dt.init();
         waitForStart();

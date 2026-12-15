@@ -14,6 +14,8 @@ import org.firstinspires.ftc.teamcode.subsystem.Shooter;
 import org.firstinspires.ftc.teamcode.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.subsystem.Subsystem;
 import org.firstinspires.ftc.teamcode.subsystem.Transfer;
+import org.firstinspires.ftc.teamcode.util.LogPolicy;
+import org.firstinspires.ftc.teamcode.util.Logger;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,14 +31,16 @@ public class Robot {
     public final GamepadManager gamepad1;
     public final GamepadManager gamepad2;
     public final EventBus eventBus;
+    public final Logger logger;
     Coordinator coordinator;
 
-    public Robot(HardwareMap hardwareMap, Gamepad rawGamepad1, Gamepad rawGamepad2) {
+    public Robot(HardwareMap hardwareMap, Gamepad rawGamepad1, Gamepad rawGamepad2, LogPolicy policy) {
+        logger = new Logger();
         follower = Constants.create(hardwareMap);
-        eventBus = new EventBus(ExceptionPolicy.PROPAGATE);
+        eventBus = new EventBus(logger, policy);
         gamepad1 = new GamepadManager(rawGamepad1);
         gamepad2 = new GamepadManager(rawGamepad2);
-        scheduler = new Scheduler();
+        scheduler = new Scheduler(logger, policy);
         dt = new DriveTrain(hardwareMap, eventBus);
         sh = new Shooter(hardwareMap, eventBus);
         in = new Intake(hardwareMap, eventBus);

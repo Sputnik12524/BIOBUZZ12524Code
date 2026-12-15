@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.input.bindings.TestBindings.IntakeBindings;
+import org.firstinspires.ftc.teamcode.util.LogPolicy;
 
 
 @TeleOp(name = "Intake Test", group = "test")
@@ -13,7 +14,7 @@ public class IntakeTest extends LinearOpMode {
     IntakeBindings bindings;
 
     public void runOpMode() {
-        robot = new Robot(hardwareMap, gamepad1, gamepad2);
+        robot = new Robot(hardwareMap, gamepad1, gamepad2, LogPolicy.ALL);
         bindings = new IntakeBindings(robot, robot.gamepad1);
         robot.init();
         bindings.configure();
