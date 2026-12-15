@@ -97,7 +97,7 @@ public class Intake implements Subsystem {
         servo.setPosition(POSITION_UPPER);
     }
 
-    public void gradIntake(Power power) {
+    public void moveIntake(Power power) {
         switch (power) {
             case IN:
                 intake.setPower(1);

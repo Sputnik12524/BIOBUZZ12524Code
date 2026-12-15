@@ -24,7 +24,7 @@ public class TeleOpBindings extends Binding {
         bind(
                 robot.gamepad1.dpadDown,
                 BindingMode.TOGGLE,
-                () -> new DriveTrainCommand(robot.dt, DriveTrain.DriveState.SLOW_DRIVE)
+                () -> new DriveTrainCommand(robot, DriveTrain.DriveState.SLOW_DRIVE)
         );
         bind(
                 robot.gamepad1.A,

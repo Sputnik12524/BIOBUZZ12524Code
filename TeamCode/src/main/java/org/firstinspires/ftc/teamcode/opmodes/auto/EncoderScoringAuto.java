@@ -26,6 +26,8 @@ public class EncoderScoringAuto extends LinearOpMode {
         tr.closeServo();
         sh.setTargetVelo(target);
         dt.init();
+        sh.init();
+        tr.init();
 
         waitForStart();
 
@@ -36,10 +38,10 @@ public class EncoderScoringAuto extends LinearOpMode {
         tr.setPowerIn();
         dt.moveForwardByCenti(8, DriveTrain.Directions.FORWARD);
         timer.reset();
-        while (timer.milliseconds() <= 10000) {}
+        while (timer.milliseconds() <= 10000);
         tr.openServo();
         timer.reset();
-        while (timer.milliseconds() <= 6000) {}
+        while (timer.milliseconds() <= 6000);
         dt.moveSideByCenti(20, DriveTrain.Directions.LEFT);
         dt.rotateByEncoders(-30, DriveTrain.Directions.LEFT);
         dt.moveForwardByCenti(140, DriveTrain.Directions.FORWARD);

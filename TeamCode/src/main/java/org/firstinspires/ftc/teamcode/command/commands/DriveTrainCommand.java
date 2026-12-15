@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.command.commands;
 
+import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.command.Command;
 import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
 import org.firstinspires.ftc.teamcode.subsystem.Subsystem;
@@ -11,8 +12,8 @@ public class DriveTrainCommand implements Command {
     private final DriveTrain.DriveState state;
     DriveTrain dt;
 
-    public DriveTrainCommand (DriveTrain dt, DriveTrain.DriveState state){
-        this.dt = dt;
+    public DriveTrainCommand (Robot robot, DriveTrain.DriveState state){
+        this.dt = robot.dt;
         this.state = state;
         requirements = Set.of(dt);
     }
