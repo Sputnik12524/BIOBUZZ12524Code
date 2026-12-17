@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.event.EventBus;
 
 @Config
@@ -18,6 +19,11 @@ public class Intake implements Subsystem {
     private final double POWER_OUT = -1;
     public static double POSITION_UPPER = 0.53;
     public static double POSITION_LOWER = 0.145;
+    boolean pollenWasTook = false;
+    int count = 0;
+
+    public static double DELTA_AMPS = 1;
+    public static double NORMAL_AMPS = 4;
 
     public enum STATES {IDLE, IN, OUT, IN_FLOWER}
 
@@ -97,6 +103,19 @@ public class Intake implements Subsystem {
         servo.setPosition(POSITION_UPPER);
     }
 
+     public boolean hasTook() {
+        if (NORMAL_AMPS - getAmps() >= DELTA_AMPS) {
+            pollenWasTook = true;
+        } else {
+            pollenWasTook = false;
+        }
+        return pollenWasTook;
+     }
+     public double countPollens() {
+        if (pollenWasTook) return count++;
+        else return count;
+     }
+
     public void moveIntake(Power power) {
         switch (power) {
             case IN:
@@ -111,4 +130,7 @@ public class Intake implements Subsystem {
         intake.setPower(0);
     }
 
+    public double getAmps(){
+        return intake.getCurrent(CurrentUnit.AMPS);
+    }
 }
