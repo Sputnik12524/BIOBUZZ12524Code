@@ -36,7 +36,7 @@ public class Robot {
 
     public Robot(HardwareMap hardwareMap, Gamepad rawGamepad1, Gamepad rawGamepad2, LogPolicy policy) {
         logger = new Logger();
-        follower = Constants.create(hardwareMap);
+       // follower = Constants.create(hardwareMap);
         eventBus = new EventBus(logger, policy);
         gamepad1 = new GamepadManager(rawGamepad1);
         gamepad2 = new GamepadManager(rawGamepad2);
