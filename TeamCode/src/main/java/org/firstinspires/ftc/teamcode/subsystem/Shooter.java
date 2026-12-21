@@ -154,10 +154,6 @@ public class Shooter implements Subsystem {
         }
     }
     public boolean isShotPollens() {
-        if (NORMAL_VELO - convertTicksToRPS(shooterRight.getVelocity()) >= DELTA_VELO) {
-            return true;
-        } else {
-            return false;
-        }
+        return NORMAL_VELO - convertTicksToRPS(shooterRight.getVelocity()) >= DELTA_VELO;
     }
 }

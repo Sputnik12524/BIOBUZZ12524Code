@@ -103,12 +103,8 @@ public class Intake implements Subsystem {
         servo.setPosition(POSITION_UPPER);
     }
 
-     public boolean hasTook() {
-        if (NORMAL_AMPS - getAmps() >= DELTA_AMPS) {
-            pollenWasTook = true;
-        } else {
-            pollenWasTook = false;
-        }
+     public boolean tookPollen() {
+        pollenWasTook = NORMAL_AMPS - getAmps() >= DELTA_AMPS;
         return pollenWasTook;
      }
      public double countPollens() {

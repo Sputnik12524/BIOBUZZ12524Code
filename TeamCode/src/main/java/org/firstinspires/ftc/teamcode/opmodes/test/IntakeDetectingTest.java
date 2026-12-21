@@ -20,7 +20,7 @@ public class IntakeDetectingTest extends LinearOpMode {
             if(gamepad1.a) {
                 in.moveIntake(Intake.Power.IN);
             }
-            telemetry.addData("Was took", in.hasTook());
+            telemetry.addData("Was took", in.tookPollen());
             telemetry.update();
         }
     }
