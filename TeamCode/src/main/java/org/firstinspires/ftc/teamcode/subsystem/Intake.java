@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.event.EventBus;
+import org.firstinspires.ftc.teamcode.event.events.IntakePollenEvent;
 
 @Config
 public class Intake implements Subsystem {
@@ -20,7 +21,6 @@ public class Intake implements Subsystem {
     public static double POSITION_UPPER = 0.53;
     public static double POSITION_LOWER = 0.145;
     boolean pollenWasTook = false;
-    int count = 0;
 
     public static double DELTA_AMPS = 1;
     public static double NORMAL_AMPS = 4;
@@ -40,7 +40,7 @@ public class Intake implements Subsystem {
     }
 
     public Intake(HardwareMap hardwareMap) {
-        //this.eventBus = eventBus;
+        this.eventBus = eventBus;
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         servo = hardwareMap.get(Servo.class, "intakeServo");
     }
@@ -76,6 +76,9 @@ public class Intake implements Subsystem {
                 setServoPose(POSITION_UPPER);
                 break;
             case IN:
+                if(tookPollen()) {
+                    eventBus.publish(new IntakePollenEvent());
+                }
                 setServoPose(POSITION_UPPER);
                 intake.setPower(POWER_IN);
                 break;
@@ -84,6 +87,9 @@ public class Intake implements Subsystem {
                 intake.setPower(POWER_OUT);
                 break;
             case IN_FLOWER:
+                if(tookPollen()) {
+                    eventBus.publish(new IntakePollenEvent());
+                }
                 switchOnFlower();
                 intake.setPower(POWER_IN);
                 break;
@@ -106,10 +112,6 @@ public class Intake implements Subsystem {
      public boolean tookPollen() {
         pollenWasTook = NORMAL_AMPS - getAmps() >= DELTA_AMPS;
         return pollenWasTook;
-     }
-     public double countPollens() {
-        if (pollenWasTook) return count++;
-        else return count;
      }
 
     public void moveIntake(Power power) {

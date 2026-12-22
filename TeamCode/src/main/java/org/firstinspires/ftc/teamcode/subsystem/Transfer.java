@@ -21,6 +21,8 @@ public class Transfer implements Subsystem {
     private final double OPEN = 0.63;
     private final double CLOSE = 0.34;
 
+    int count = 0;
+
 
     public enum STATES {IDLE, IN, OUT, SHOOT}
 
@@ -105,5 +107,14 @@ public class Transfer implements Subsystem {
 
     public void setPowerIn() {
         motor.setPower(POWER_IN);
+    }
+    public void increaseCount() {
+        count++;
+    }
+    public void decreaseCount() {
+        count--;
+    }
+    public int getCount() {
+        return count;
     }
 }

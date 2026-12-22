@@ -21,6 +21,7 @@ public class IntakeDetectingTest extends LinearOpMode {
                 in.moveIntake(Intake.Power.IN);
             }
             telemetry.addData("Was took", in.tookPollen());
+            telemetry.addData("In amps", in.getAmps());
             telemetry.update();
         }
     }

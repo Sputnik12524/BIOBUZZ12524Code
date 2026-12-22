@@ -10,6 +10,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.event.EventBus;
+import org.firstinspires.ftc.teamcode.event.RobotEvent;
+import org.firstinspires.ftc.teamcode.event.events.ShootPollenEvent;
 
 @Config
 public class Shooter implements Subsystem {
@@ -85,6 +87,9 @@ public class Shooter implements Subsystem {
                 setAdjusterPose(adjPose);
                 break;
             case SHOOTING_VELO:
+                if (shotPollens()) {
+                    eventBus.publish(new ShootPollenEvent());
+                }
                 batteryVoltage = hardwareMap.voltageSensor.iterator().next();
                 setPIDFCoefficients(shooterRight, pidfCoefficients);
                 setTargetVelo(VELOCITY);
@@ -153,7 +158,7 @@ public class Shooter implements Subsystem {
             return false;
         }
     }
-    public boolean isShotPollens() {
+    public boolean shotPollens() {
         return NORMAL_VELO - convertTicksToRPS(shooterRight.getVelocity()) >= DELTA_VELO;
     }
 }

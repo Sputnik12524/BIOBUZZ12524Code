@@ -34,7 +34,8 @@ public class TeleOp extends LinearOpMode {
 
             t.addData("Servo pose", robot.tr.getServoPos());
             t.addData("Velocity", robot.sh.getVelocityUpper());
-            t.addData("Transfer", robot.tr.motor.getPower());
+          //  t.addData("Transfer", robot.tr.motor.getPower());
+            t.addData("Count of pollens", robot.tr.getCount());
             t.update();
 
         }

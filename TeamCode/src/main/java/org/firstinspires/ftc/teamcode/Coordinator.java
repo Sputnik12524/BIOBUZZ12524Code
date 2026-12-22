@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode;
 
 import org.firstinspires.ftc.teamcode.event.EventBus;
+import org.firstinspires.ftc.teamcode.event.events.IntakePollenEvent;
+import org.firstinspires.ftc.teamcode.event.events.ShootPollenEvent;
 
 public class Coordinator {
     private final EventBus eventBus;
@@ -13,6 +15,12 @@ public class Coordinator {
     }
 
     private void subscribe() {
+        eventBus.subscribe(IntakePollenEvent.class, EventHandler -> {
+            robot.tr.increaseCount();
+        });
+        eventBus.subscribe(ShootPollenEvent.class, EventHandler -> {
+            robot.tr.decreaseCount();
+        });
     }
 
 
