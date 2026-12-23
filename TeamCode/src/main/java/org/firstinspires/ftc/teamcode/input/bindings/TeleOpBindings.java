@@ -57,9 +57,9 @@ public class TeleOpBindings extends Binding {
 
         bind(robot.gamepad1.X, BindingMode.TOGGLE,
                 () -> new ShootCommand(robot, Shooter.ShooterStates.SHOOTING_VELO));
-        bind(robot.gamepad1.rightBumper, BindingMode.PRESS,
+        bind(robot.gamepad1.dpadRight, BindingMode.PRESS,
                 () -> new ShooterVeloChange(robot,1));
-        bind(robot.gamepad1.leftBumper, BindingMode.PRESS,
+        bind(robot.gamepad1.dpadLeft, BindingMode.PRESS,
                 () -> new ShooterVeloChange(robot,-1));
     }
 }
