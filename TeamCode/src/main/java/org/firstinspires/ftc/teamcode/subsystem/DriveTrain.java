@@ -14,7 +14,7 @@ public class DriveTrain implements Subsystem {
         LEFT, RIGHT, FORWARD, BACK
     }
 
-    public static double POSITION_FOR_SHOOT = 0.08; //При тесте подошло 0.08, но был 1 блокиратор. Нужен тест для второго
+    public static double POSITION_FOR_SHOOT = 0.06; //При тесте подошло 0.08, но был 1 блокиратор. Нужен тест для второго
     public static double POSITION_FOR_REMOVAL = 0;
     public static double side_coeff = 1.1;
     final static double POWER = .5;
@@ -24,9 +24,16 @@ public class DriveTrain implements Subsystem {
     public double power_rotate = 1;
     public double power_side = 1;
 
+
+    public double target = 0;
+    double error = 0;
+    public double heading = 0;
+    public static double kP = 0.001;
+
+
     IMU imu;
 
-    public enum DriveState {IDLE, BLOCKER_FOR_SHOT, DRIVE, SLOW_DRIVE}
+    public enum DriveState {IDLE, BLOCKER_FOR_SHOT, DRIVE, SLOW_DRIVE, DRIVE_AIMING}
 
     public DriveState state = DriveState.IDLE;
     static final double PULSES = 537.7;
@@ -96,23 +103,20 @@ public class DriveTrain implements Subsystem {
     @Override
     public void update() {
         switch (state) {
-//            case IDLE:
-//                stopMotors();
-//                blockerFront.setPosition(POSITION_FOR_REMOVAL);
-//                blockerBack.setPosition(POSITION_FOR_REMOVAL);
-//                break;
-//
-//            case BLOCKER_FOR_SHOT:
-//                stopMotors();
-//                blockerFront.setPosition(POSITION_FOR_SHOOT);
-//                blockerBack.setPosition(POSITION_FOR_SHOOT);
-//                break;
-
+            case IDLE:
+                stopMotors();
+                setPower(power_main, power_side, power_rotate);
+                break;
             case DRIVE:
                 multiplier = 1;
                 break;
             case SLOW_DRIVE:
                 multiplier = 0.5;
+                break;
+            case DRIVE_AIMING:
+                error = findNearestError(target - leftFront.getCurrentPosition());
+                heading = error*kP;
+                setPower(power_main, power_side, heading);
                 break;
         }
     }
@@ -215,6 +219,18 @@ public class DriveTrain implements Subsystem {
 
     public double getHeading() {
         return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+    }
+
+
+    public double findNearestError(double e) {
+        double eA = 0;
+        if (e>=0) {
+            eA = e - 360;
+        } else {
+            eA = 360 - e;
+        }
+        if (Math.abs(eA) < Math.abs(e)) return eA;
+        else return e;
     }
 
 }

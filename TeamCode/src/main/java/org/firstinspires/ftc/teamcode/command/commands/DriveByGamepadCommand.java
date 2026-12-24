@@ -42,10 +42,6 @@ public class DriveByGamepadCommand implements Command {
         return 80;
     }
 
-    @Override
-    public void execute() {
-        dt.setPower(-gamepad1.leftStickY(), gamepad1.leftStickX(), (gamepad1.rightTrigger() - gamepad1.leftTrigger()));
-    }
 
     @Override
     public Set<Subsystem> getRequirements() {
