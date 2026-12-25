@@ -43,7 +43,7 @@ public class EncoderScoringAuto extends LinearOpMode {
         timer.reset();
         while (timer.milliseconds() <= 6000);
         dt.moveSideByCenti(20, DriveTrain.Directions.LEFT);
-        dt.rotateByEncoders(30, DriveTrain.Directions.LEFT);
+        //dt.rotateByEncoders(-30, DriveTrain.Directions.LEFT);
         dt.moveForwardByCenti(140, DriveTrain.Directions.FORWARD);
        // dt.moveSideByCenti(30, DriveTrain.Directions.LEFT);
     }

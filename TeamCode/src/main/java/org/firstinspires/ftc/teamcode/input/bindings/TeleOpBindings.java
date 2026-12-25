@@ -1,8 +1,10 @@
 package org.firstinspires.ftc.teamcode.input.bindings;
 
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.command.commands.DriveByGamepadCommand;
 import org.firstinspires.ftc.teamcode.command.commands.DriveTrainCommand;
 import org.firstinspires.ftc.teamcode.command.commands.IntakeCommand;
+import org.firstinspires.ftc.teamcode.command.commands.SetDriveModeCommand;
 import org.firstinspires.ftc.teamcode.command.commands.TestCommand.ShootCommand;
 import org.firstinspires.ftc.teamcode.command.commands.TestCommand.TransferCommand;
 import org.firstinspires.ftc.teamcode.input.Binding;
@@ -24,7 +26,7 @@ public class TeleOpBindings extends Binding {
         bind(
                 robot.gamepad1.dpadDown,
                 BindingMode.TOGGLE,
-                () -> new DriveTrainCommand(robot, DriveTrain.DriveState.SLOW_DRIVE)
+                () -> new SetDriveModeCommand(robot, DriveTrain.DriveState.SLOW_DRIVE)
         );
         bind(
                 robot.gamepad1.A,
