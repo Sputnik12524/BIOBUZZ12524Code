@@ -16,7 +16,9 @@ public class DriveTrain implements Subsystem {
 
     public static double POSITION_FOR_SHOOT = 0.08; //При тесте подошло 0.08, но был 1 блокиратор. Нужен тест для второго
     public static double POSITION_FOR_REMOVAL = 0;
+    public static double side_coeff = 1.1;
     final static double POWER = .5;
+    final static double SIDE_POWER = .2;
     public static double multiplier = 1;
     public double power_main = 1;
     public double power_rotate = 1;
@@ -122,10 +124,10 @@ public class DriveTrain implements Subsystem {
     }
 
     public void setPower(double main, double side, double rotation) {
-        leftFront.setPower(multiplier * (main + side + rotation));
-        leftBack.setPower(multiplier * (main - side + rotation));
-        rightFront.setPower(multiplier * (main - side - rotation));
-        rightBack.setPower(multiplier * (main + side - rotation));
+        leftFront.setPower(multiplier * (main + side*side_coeff + rotation));
+        leftBack.setPower(multiplier * (main - side*side_coeff + rotation));
+        rightFront.setPower(multiplier * (main - side*side_coeff - rotation));
+        rightBack.setPower(multiplier * (main + side*side_coeff - rotation));
     }
 
     public void setState(DriveState state) {
@@ -167,18 +169,18 @@ public class DriveTrain implements Subsystem {
         switch (direction) {
             case LEFT:
                 while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
-                    leftFront.setPower(-POWER);
-                    leftBack.setPower(POWER);
-                    rightFront.setPower(POWER);
-                    rightBack.setPower(-POWER);
+                    leftFront.setPower(-SIDE_POWER*side_coeff);
+                    leftBack.setPower(SIDE_POWER*side_coeff);
+                    rightFront.setPower(SIDE_POWER*side_coeff);
+                    rightBack.setPower(-SIDE_POWER*side_coeff);
                 }
                 break;
             case RIGHT:
                 while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
-                    leftFront.setPower(POWER);
-                    leftBack.setPower(-POWER);
-                    rightFront.setPower(-POWER);
-                    rightBack.setPower(POWER);
+                    leftFront.setPower(SIDE_POWER*side_coeff);
+                    leftBack.setPower(-SIDE_POWER*side_coeff);
+                    rightFront.setPower(-SIDE_POWER*side_coeff);
+                    rightBack.setPower(SIDE_POWER*side_coeff);
                 }
                 break;
         }
@@ -194,14 +196,14 @@ public class DriveTrain implements Subsystem {
                 leftBack.setPower(-POWER);
                 rightFront.setPower(POWER);
                 rightBack.setPower(POWER);
-                while (getHeading() <= degrees) ;
+                while (getHeading() >= -degrees) ;
                 break;
             case RIGHT:
                 leftFront.setPower(POWER);
                 leftBack.setPower(POWER);
                 rightFront.setPower(-POWER);
                 rightBack.setPower(-POWER);
-                while (getHeading() >= degrees) ;
+                while (getHeading() <= degrees) ;
                 break;
         }
         stopMotors();
