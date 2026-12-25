@@ -105,7 +105,6 @@ public class DriveTrain implements Subsystem {
         switch (state) {
             case IDLE:
                 stopMotors();
-                setPower(power_main, power_side, power_rotate);
                 break;
             case DRIVE:
                 multiplier = 1;
@@ -223,14 +222,7 @@ public class DriveTrain implements Subsystem {
 
 
     public double findNearestError(double e) {
-        double eA = 0;
-        if (e>=0) {
-            eA = e - 360;
-        } else {
-            eA = 360 - e;
-        }
-        if (Math.abs(eA) < Math.abs(e)) return eA;
-        else return e;
+        return AngleUnit.normalizeDegrees(e);
     }
 
 }
