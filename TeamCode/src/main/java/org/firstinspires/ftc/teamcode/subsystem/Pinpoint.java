@@ -33,6 +33,7 @@ public class Pinpoint implements Subsystem{
 
     @Override
     public void update() {
+        updatePosition();
         switch(curState) {
             case IDLE:
                 break;
@@ -64,6 +65,9 @@ public class Pinpoint implements Subsystem{
     }
     public Pose2D getPosition() {
         return pinpoint.getPosition();
+    }
+    public void updatePosition(){
+        pinpoint.update();
     }
 
 }
