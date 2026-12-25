@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.event.ExceptionPolicy;
 import org.firstinspires.ftc.teamcode.input.GamepadManager;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
+import org.firstinspires.ftc.teamcode.subsystem.Pinpoint;
 import org.firstinspires.ftc.teamcode.subsystem.Shooter;
 import org.firstinspires.ftc.teamcode.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.subsystem.Subsystem;
@@ -24,10 +25,12 @@ public class Robot {
     List<Subsystem> subsystem = new ArrayList<>();
     public final Scheduler scheduler;
     public final DriveTrain dt;
+    public final Pinpoint pp;
     public Follower follower;
     public final Shooter sh;
     public final Transfer tr;
     public final Intake in;
+    public final Pinpoint pinpoint;
     public final GamepadManager gamepad1;
     public final GamepadManager gamepad2;
     public final EventBus eventBus;
@@ -42,13 +45,16 @@ public class Robot {
         gamepad2 = new GamepadManager(rawGamepad2);
         scheduler = new Scheduler(logger, policy);
         dt = new DriveTrain(hardwareMap, eventBus);
+        pp = new Pinpoint(hardwareMap);
         sh = new Shooter(hardwareMap, eventBus);
         in = new Intake(hardwareMap, eventBus);
         tr = new Transfer(hardwareMap, eventBus);
+        pinpoint = new Pinpoint(hardwareMap);
         subsystem.add(tr);
         subsystem.add(dt);
         subsystem.add(sh);
         subsystem.add(in);
+        subsystem.add(pp);
         coordinator = new Coordinator(eventBus, this);
     }
 

@@ -51,7 +51,7 @@ public class EncoderScoringAuto extends LinearOpMode {
         while (timer.milliseconds() <= 6000) ;
         telemetry.addData("pinpoint pose", pinpoint.getPosition());
         dt.moveSideByCenti(20, DriveTrain.Directions.LEFT);
-        dt.rotateByEncoders(30, DriveTrain.Directions.LEFT);
+        //dt.rotateByEncoders(-30, DriveTrain.Directions.LEFT);
         dt.moveForwardByCenti(140, DriveTrain.Directions.FORWARD);
         // dt.moveSideByCenti(30, DriveTrain.Directions.LEFT);
         telemetry.addData("pinpoint pose", pinpoint.getPosition());

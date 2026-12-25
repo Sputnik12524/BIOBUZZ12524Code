@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.command.commands.DriveByGamepadCommand;
 import org.firstinspires.ftc.teamcode.input.bindings.TeleOpBindings;
 import org.firstinspires.ftc.teamcode.opmodes.OpModeStorage;
 import org.firstinspires.ftc.teamcode.subsystem.Pinpoint;
+import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
 import org.firstinspires.ftc.teamcode.util.LogPolicy;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group = "0")
@@ -22,10 +23,6 @@ public class TeleOp extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        pinpoint = new Pinpoint(hardwareMap);
-        pinpoint.init();
-        pinpoint.setStartingPose(OpModeStorage.autonomousEndPose);
-
         robot = new Robot(hardwareMap, gamepad1, gamepad2, LogPolicy.ALL);
         binding = new TeleOpBindings(robot);
         robot.init();
@@ -33,12 +30,12 @@ public class TeleOp extends LinearOpMode {
         MultipleTelemetry t = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
 
         waitForStart();
+        robot.pinpoint.setStartingPose(OpModeStorage.autonomousEndPose);
         robot.scheduler.addCommand(new DriveByGamepadCommand(robot));
         while (opModeIsActive()) {
             robot.updateInput();
             binding.update();
             robot.update();
-            pinpoint.update();
 
             t.addData("Servo pose", robot.tr.getServoPos());
             t.addData("Velocity", robot.sh.getVelocityUpper());

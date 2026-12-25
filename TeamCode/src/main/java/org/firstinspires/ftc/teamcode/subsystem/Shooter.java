@@ -57,7 +57,7 @@ public class Shooter implements Subsystem {
         angleAdjuster = hardwareMap.get(Servo.class, "adjuster");
 
         batteryVoltage = hardwareMap.voltageSensor.iterator().next();
-        shooterRight.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooterRight.setDirection(DcMotorSimple.Direction.FORWARD);
         this.hardwareMap = hardwareMap;
     }
 

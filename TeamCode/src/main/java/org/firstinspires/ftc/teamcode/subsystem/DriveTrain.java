@@ -196,7 +196,7 @@ public class DriveTrain implements Subsystem {
                 leftBack.setPower(-POWER);
                 rightFront.setPower(POWER);
                 rightBack.setPower(POWER);
-                while (getHeading() >= -degrees) ;
+                while (getHeading() >= degrees) ;
                 break;
             case RIGHT:
                 leftFront.setPower(POWER);
