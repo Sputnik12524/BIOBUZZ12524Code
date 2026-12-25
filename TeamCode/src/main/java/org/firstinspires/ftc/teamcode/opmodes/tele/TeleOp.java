@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.command.commands.DriveByGamepadCommand;
 import org.firstinspires.ftc.teamcode.input.bindings.TeleOpBindings;
+import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
 import org.firstinspires.ftc.teamcode.util.LogPolicy;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group ="0")
@@ -34,6 +35,7 @@ public class TeleOp extends LinearOpMode {
 
             t.addData("Servo pose", robot.tr.getServoPos());
             t.addData("Velocity", robot.sh.getVelocityUpper());
+            telemetry.addData("multiplier", DriveTrain.multiplier);
           //  t.addData("Transfer", robot.tr.motor.getPower());
             t.addData("Count of pollens", robot.tr.getCount());
             t.update();
