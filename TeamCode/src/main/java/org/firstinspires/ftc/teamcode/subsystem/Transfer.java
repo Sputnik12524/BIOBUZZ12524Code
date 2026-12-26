@@ -12,8 +12,8 @@ import org.firstinspires.ftc.teamcode.event.EventBus;
 
 @Config
 public class Transfer implements Subsystem {
-    private final double POWER_IN = 1;
-    private final double POWER_OUT = -1;
+    public static double POWER_IN = .75;
+    public static double POWER_OUT = -1;
 
     private final Servo servo;
 

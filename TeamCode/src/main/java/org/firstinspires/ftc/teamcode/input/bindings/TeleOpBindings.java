@@ -23,11 +23,11 @@ public class TeleOpBindings extends Binding {
     }
 
     public void configure() {
-        bind(
-                robot.gamepad1.dpadDown,
-                BindingMode.TOGGLE,
-                () -> new SetDriveModeCommand(robot, DriveTrain.DriveState.SLOW_DRIVE)
-        );
+//        bind(
+//                robot.gamepad1.dpadDown,
+//                BindingMode.TOGGLE,
+//                () -> new SetDriveModeCommand(robot, DriveTrain.DriveState.SLOW_DRIVE)
+//        );
         bind(
                 robot.gamepad1.A,
                 BindingMode.TOGGLE,
@@ -37,11 +37,6 @@ public class TeleOpBindings extends Binding {
                 robot.gamepad1.B,
                 BindingMode.TOGGLE,
                 () -> new IntakeCommand(robot, Intake.STATES.OUT)
-        );
-        bind(
-                robot.gamepad1.X,
-                BindingMode.TOGGLE,
-                () -> new IntakeCommand(robot, Intake.STATES.IN_FLOWER)
         );
 
         bind(

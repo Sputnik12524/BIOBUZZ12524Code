@@ -15,12 +15,12 @@ public class Coordinator {
     }
 
     private void subscribe() {
-        eventBus.subscribe(IntakePollenEvent.class, EventHandler -> {
-            robot.tr.increaseCount();
-        });
-        eventBus.subscribe(ShootPollenEvent.class, EventHandler -> {
-            robot.tr.decreaseCount();
-        });
+//        eventBus.subscribe(IntakePollenEvent.class, EventHandler -> {
+//            robot.tr.increaseCount();
+//        });
+//        eventBus.subscribe(ShootPollenEvent.class, EventHandler -> {
+//            robot.tr.decreaseCount();
+//        });
     }
 
 
