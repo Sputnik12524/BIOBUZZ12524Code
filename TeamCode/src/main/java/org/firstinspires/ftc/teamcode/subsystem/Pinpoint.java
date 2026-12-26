@@ -11,16 +11,15 @@ public class Pinpoint implements Subsystem{
     public enum PinpointStates {
         SETTING_POSE,
         RETURNING_POSE,
-        IDLE,
-        INITIALIZING
+        IDLE
     }
     GoBildaPinpointDriver pinpoint;
     PinpointStates curState = PinpointStates.RETURNING_POSE;
-    Pose2D newPose = new Pose2D(DistanceUnit.INCH, 24,24, AngleUnit.DEGREES, 0);
+    Pose2D newPose = new Pose2D(DistanceUnit.INCH, 0,0, AngleUnit.DEGREES, 0);
     public Pinpoint(HardwareMap h) {
         pinpoint = h.get(GoBildaPinpointDriver.class, "pinpoint");
 
-        pinpoint.setOffsets(-4, -4, DistanceUnit.INCH);
+        pinpoint.setOffsets(4.775, -0.4101, DistanceUnit.INCH);
         pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
     }
 

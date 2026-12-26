@@ -25,7 +25,6 @@ import java.io.IOException;
 public class TeleOp extends LinearOpMode {
     Robot robot;
     TeleOpBindings binding;
-    Pinpoint pinpoint;
     PoseSaver poseSaver = new PoseSaver("pose");
 
     @Override
@@ -41,10 +40,10 @@ public class TeleOp extends LinearOpMode {
             if (poseSaver.line == null) {
                 t.addData("PoseSaver", "pose.csv is empty");
             } else {
-                pinpoint.setStartingPose(new Pose2D(DistanceUnit.INCH,
+                robot.pp.setStartingPose(new Pose2D(DistanceUnit.INCH,
                         poseSaver.x, poseSaver.y, AngleUnit.DEGREES, poseSaver.degrees));
-                t.addData("Pose", pinpoint.getPosition());
-                t.addData("Alliance", pinpoint.getPosition());
+                t.addData("Pose", robot.pp.getPosition());
+                t.addData("Alliance", robot.pp.getPosition());
             }
         } catch (IOException | NumberFormatException | IndexOutOfBoundsException e) {
             t.addData("PoseSaver", "Cannot load pose.csv: " + e.getMessage());
@@ -53,6 +52,7 @@ public class TeleOp extends LinearOpMode {
 
         waitForStart();
         robot.scheduler.addCommand(new DriveByGamepadCommand(robot));
+        robot.pinpoint.setStartingPose(new Pose2D(DistanceUnit.INCH, 96, 48, AngleUnit.DEGREES, 180));
         while (opModeIsActive()) {
             robot.updateInput();
             binding.update();
@@ -60,9 +60,6 @@ public class TeleOp extends LinearOpMode {
 
             t.addData("Servo pose", robot.tr.getServoPos());
             t.addData("Velocity", robot.sh.getVelocityUpper());
-            //  t.addData("Transfer", robot.tr.motor.getPower());
-            t.addData("Count of pollens", robot.tr.getCount());
-            t.addData("pinpoint pose", pinpoint.getPosition());
             t.update();
         }
 
