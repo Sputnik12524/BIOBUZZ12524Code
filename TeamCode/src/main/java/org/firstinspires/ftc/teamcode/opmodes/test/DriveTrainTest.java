@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.command.commands.DriveByGamepadCommand;
 import org.firstinspires.ftc.teamcode.input.bindings.TestBindings.DriveTrainBindings;
+import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
 import org.firstinspires.ftc.teamcode.util.LogPolicy;
 
 @TeleOp(name = "DriveTrain and blockers test", group = "1")

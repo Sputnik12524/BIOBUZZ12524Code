@@ -18,7 +18,7 @@ public class DriveByGamepadCommand implements Command {
 
     public DriveByGamepadCommand(Robot robot) {
         this.dt = robot.dt;
-        this.state = dt.state;
+        this.state = DriveTrain.DriveState.DRIVE;
         gamepad1 = robot.gamepad1;
         set = Set.of(dt);
     }
@@ -30,7 +30,6 @@ public class DriveByGamepadCommand implements Command {
 
     @Override
     public void end(boolean interrupted) {
-
     }
 
     @Override

@@ -30,6 +30,7 @@ public class Robot {
     public final Shooter sh;
     public final Transfer tr;
     public final Intake in;
+    public final Pinpoint pinpoint;
     public final GamepadManager gamepad1;
     public final GamepadManager gamepad2;
     public final EventBus eventBus;
@@ -48,6 +49,7 @@ public class Robot {
         sh = new Shooter(hardwareMap, eventBus);
         in = new Intake(hardwareMap, eventBus);
         tr = new Transfer(hardwareMap, eventBus);
+        pinpoint = new Pinpoint(hardwareMap);
         subsystem.add(tr);
         subsystem.add(dt);
         subsystem.add(sh);

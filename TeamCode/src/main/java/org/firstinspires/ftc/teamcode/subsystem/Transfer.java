@@ -18,8 +18,8 @@ public class Transfer implements Subsystem {
     private final Servo servo;
 
 
-    private final double OPEN = 0.63;
-    private final double CLOSE = 0.34;
+    public static double OPEN = 0.63;
+    public static double CLOSE = 0.2;
 
     int count = 0;
 
