@@ -7,7 +7,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 
-public class Pinpoint implements Subsystem{
+public class Pinpoint implements Subsystem {
+
     public enum PinpointStates {
         SETTING_POSE,
         RETURNING_POSE,

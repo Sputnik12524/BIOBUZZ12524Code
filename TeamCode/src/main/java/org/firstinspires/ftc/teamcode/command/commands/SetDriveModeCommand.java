@@ -15,7 +15,6 @@ public class SetDriveModeCommand implements Command {
     GamepadManager gamepad1;
     Set<Subsystem> set = new HashSet<>();
     DriveTrain.DriveState state;
-    private double multiplier;
     public SetDriveModeCommand(Robot robot, DriveTrain.DriveState state) {
         this.dt = robot.dt;
         this.state = state;

@@ -32,6 +32,7 @@ public class LocalizationTest extends LinearOpMode {
         while(opModeIsActive()) {
             dt.setPower(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.left_trigger - gamepad1.right_trigger);
 
+            pp.update();
             t.addData("Position", pp.getPosition());
             t.update();
         }

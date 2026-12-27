@@ -125,7 +125,6 @@ public class Intake implements Subsystem {
             case STOP:
                 intake.setPower(0);
         }
-        intake.setPower(0);
     }
 
     public double getAmps(){

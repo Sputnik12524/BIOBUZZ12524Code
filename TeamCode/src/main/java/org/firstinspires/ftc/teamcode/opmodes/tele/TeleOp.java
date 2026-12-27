@@ -25,7 +25,7 @@ import java.io.IOException;
 public class TeleOp extends LinearOpMode {
     Robot robot;
     TeleOpBindings binding;
-    PoseSaver poseSaver = new PoseSaver("pose");
+    PoseSaver poseSaver = new PoseSaver("pospos");
 
     @Override
     public void runOpMode() {
@@ -52,7 +52,7 @@ public class TeleOp extends LinearOpMode {
 
         waitForStart();
         robot.scheduler.addCommand(new DriveByGamepadCommand(robot));
-        robot.pinpoint.setStartingPose(new Pose2D(DistanceUnit.INCH, 96, 48, AngleUnit.DEGREES, 180));
+        robot.pp.setStartingPose(new Pose2D(DistanceUnit.INCH, 96, 48, AngleUnit.DEGREES, 180));
         while (opModeIsActive()) {
             robot.updateInput();
             binding.update();

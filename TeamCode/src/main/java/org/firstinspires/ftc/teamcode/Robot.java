@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.subsystem.Subsystem;
 import org.firstinspires.ftc.teamcode.subsystem.Transfer;
 import org.firstinspires.ftc.teamcode.util.LogPolicy;
 import org.firstinspires.ftc.teamcode.util.Logger;
+import org.firstinspires.ftc.teamcode.util.PoseSaver;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,15 +31,16 @@ public class Robot {
     public final Shooter sh;
     public final Transfer tr;
     public final Intake in;
-    public final Pinpoint pinpoint;
     public final GamepadManager gamepad1;
     public final GamepadManager gamepad2;
     public final EventBus eventBus;
     public final Logger logger;
+    public final PoseSaver saver;
     Coordinator coordinator;
 
     public Robot(HardwareMap hardwareMap, Gamepad rawGamepad1, Gamepad rawGamepad2, LogPolicy policy) {
         logger = new Logger();
+        saver = new PoseSaver("pospos");
         follower = Constants.create(hardwareMap);
         eventBus = new EventBus(logger, policy);
         gamepad1 = new GamepadManager(rawGamepad1);
@@ -49,7 +51,6 @@ public class Robot {
         sh = new Shooter(hardwareMap, eventBus);
         in = new Intake(hardwareMap, eventBus);
         tr = new Transfer(hardwareMap, eventBus);
-        pinpoint = new Pinpoint(hardwareMap);
         subsystem.add(tr);
         subsystem.add(dt);
         subsystem.add(sh);
@@ -83,5 +84,6 @@ public class Robot {
             sub.stop();
         }
         eventBus.clear();
+        logger.close();
     }
 }

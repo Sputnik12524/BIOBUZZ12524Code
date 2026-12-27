@@ -30,7 +30,7 @@ public class DriveTrain implements Subsystem {
     public double target = 0;
     double error = 0;
     public double heading = 0;
-    public static double kP = 0.001;
+    public static double kP = 0.0001;
 
 
     IMU imu;

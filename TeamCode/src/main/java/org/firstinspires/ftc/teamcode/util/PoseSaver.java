@@ -36,6 +36,7 @@ public class PoseSaver {
                 default:
                     writer.write("none");
             }
+            writer.flush();
         } catch (IOException exe) {
             exe.printStackTrace();
         }
