@@ -120,7 +120,7 @@ public class Intake implements Subsystem {
                 intake.setPower(1);
                 break;
             case OUT:
-                intake.setPower(-1);
+                intake.setPower(-.7);
                 break;
             case STOP:
                 intake.setPower(0);

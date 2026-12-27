@@ -36,7 +36,7 @@ public class TeleOpBindings extends Binding {
         );
         bind(
                 robot.gamepad1.B,
-                BindingMode.TOGGLE,
+                BindingMode.HELD,
                 () -> new IntakeCommand(robot, Intake.STATES.OUT)
         );
 

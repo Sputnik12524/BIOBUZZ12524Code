@@ -52,7 +52,7 @@ public class TeleOp extends LinearOpMode {
 
         waitForStart();
         robot.scheduler.addCommand(new DriveByGamepadCommand(robot));
-        robot.pp.setStartingPose(new Pose2D(DistanceUnit.INCH, 96, 48, AngleUnit.DEGREES, 180));
+       // robot.pp.setStartingPose(new Pose2D(DistanceUnit.INCH, 96, 48, AngleUnit.DEGREES, 180));
         while (opModeIsActive()) {
             robot.updateInput();
             binding.update();
