@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.command.commands.DriveByGamepadCommand;
 import org.firstinspires.ftc.teamcode.input.bindings.TeleOpBindings;
 import org.firstinspires.ftc.teamcode.util.LogPolicy;
 
-@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group ="0")
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group = "0")
 @Config
 public class TeleOp extends LinearOpMode {
     Robot robot;
@@ -36,7 +36,7 @@ public class TeleOp extends LinearOpMode {
             t.addData("Velocity", robot.sh.getVelocityUpper());
             t.addData("Transfer", robot.tr.motor.getPower());
             t.update();
-
+            t.addData("Target Velocity", robot.sh.getTargetVelo());
         }
 
     }
