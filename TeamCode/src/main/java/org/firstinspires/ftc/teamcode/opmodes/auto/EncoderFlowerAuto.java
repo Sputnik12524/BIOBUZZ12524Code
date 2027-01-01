@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes.auto;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -12,7 +13,7 @@ import org.firstinspires.ftc.teamcode.subsystem.Transfer;
 
 @Autonomous(name = "Auto1Scoring with flowers nym", group = "0")
 @Disabled
-
+@Config
 
 public class EncoderFlowerAuto extends LinearOpMode {
     public static double target = 49.5;

@@ -189,7 +189,6 @@ public class Transfer implements Subsystem {
 
         if(deltaVelo > maxDeltaVelo) deltaVelo = maxDeltaVelo;
         else if (deltaVelo < - maxDeltaVelo) deltaVelo = -maxDeltaVelo;
-        double outputVelo = currentVelo + deltaVelo;
 
 //
 //        double dir = 1;
@@ -211,7 +210,7 @@ public class Transfer implements Subsystem {
 //        }
 
      //   prevTime = currentTime;
-        profileVelocity = outputVelo;
+        profileVelocity = currentVelo + deltaVelo;
 
         motor.setVelocity(profileVelocity);
     }

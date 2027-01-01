@@ -1,16 +1,12 @@
 package org.firstinspires.ftc.teamcode.input.bindings;
 
 import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.command.commands.DriveByGamepadCommand;
 import org.firstinspires.ftc.teamcode.command.commands.DriveTrainAimingCommand;
-import org.firstinspires.ftc.teamcode.command.commands.DriveTrainCommand;
 import org.firstinspires.ftc.teamcode.command.commands.IntakeCommand;
-import org.firstinspires.ftc.teamcode.command.commands.SetDriveModeCommand;
-import org.firstinspires.ftc.teamcode.command.commands.TestCommand.ShootCommand;
-import org.firstinspires.ftc.teamcode.command.commands.TestCommand.TransferCommand;
+import org.firstinspires.ftc.teamcode.command.commands.testCommand.ShootCommand;
+import org.firstinspires.ftc.teamcode.command.commands.testCommand.TransferCommand;
 import org.firstinspires.ftc.teamcode.input.Binding;
 import org.firstinspires.ftc.teamcode.input.BindingMode;
-import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
 import org.firstinspires.ftc.teamcode.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.subsystem.Shooter;
 import org.firstinspires.ftc.teamcode.subsystem.Transfer;

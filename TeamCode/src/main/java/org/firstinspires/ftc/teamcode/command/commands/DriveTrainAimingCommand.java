@@ -7,7 +7,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.command.Command;
-import org.firstinspires.ftc.teamcode.command.Scheduler;
 import org.firstinspires.ftc.teamcode.input.GamepadManager;
 import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
 import org.firstinspires.ftc.teamcode.subsystem.Pinpoint;
@@ -26,7 +25,7 @@ public class DriveTrainAimingCommand implements Command {
     Robot robot;
     GamepadManager gamepad1;
     Set<Subsystem> set = new HashSet<>();
-    Alliance alliance = Alliance.RED;
+    Alliance alliance;
     private final DriveTrain.DriveState state;
     ElapsedTime timer;
 

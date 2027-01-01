@@ -18,7 +18,7 @@ public class DriveTrain implements Subsystem {
 
     public static double POSITION_FOR_SHOOT = 0.06; //При тесте подошло 0.08, но был 1 блокиратор. Нужен тест для второго
     public static double POSITION_FOR_REMOVAL = 0;
-    public static double side_coeff = 1.1;
+    public static double side_coefficient = 1.1;
     final static double POWER = .5;
     final static double SIDE_POWER = .2;
     public static double multiplier = 1;
@@ -129,10 +129,10 @@ public class DriveTrain implements Subsystem {
     }
 
     public void setPower(double main, double side, double rotation) {
-        leftFront.setPower(multiplier * (main + side*side_coeff + rotation));
-        leftBack.setPower(multiplier * (main - side*side_coeff + rotation));
-        rightFront.setPower(multiplier * (main - side*side_coeff - rotation));
-        rightBack.setPower(multiplier * (main + side*side_coeff - rotation));
+        leftFront.setPower(multiplier * (main + side* side_coefficient + rotation));
+        leftBack.setPower(multiplier * (main - side* side_coefficient + rotation));
+        rightFront.setPower(multiplier * (main - side* side_coefficient - rotation));
+        rightBack.setPower(multiplier * (main + side* side_coefficient - rotation));
     }
 
     public void setState(DriveState state) {
@@ -174,18 +174,18 @@ public class DriveTrain implements Subsystem {
         switch (direction) {
             case LEFT:
                 while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
-                    leftFront.setPower(-SIDE_POWER*side_coeff);
-                    leftBack.setPower(SIDE_POWER*side_coeff);
-                    rightFront.setPower(SIDE_POWER*side_coeff);
-                    rightBack.setPower(-SIDE_POWER*side_coeff);
+                    leftFront.setPower(-SIDE_POWER* side_coefficient);
+                    leftBack.setPower(SIDE_POWER* side_coefficient);
+                    rightFront.setPower(SIDE_POWER* side_coefficient);
+                    rightBack.setPower(-SIDE_POWER* side_coefficient);
                 }
                 break;
             case RIGHT:
                 while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
-                    leftFront.setPower(SIDE_POWER*side_coeff);
-                    leftBack.setPower(-SIDE_POWER*side_coeff);
-                    rightFront.setPower(-SIDE_POWER*side_coeff);
-                    rightBack.setPower(SIDE_POWER*side_coeff);
+                    leftFront.setPower(SIDE_POWER* side_coefficient);
+                    leftBack.setPower(-SIDE_POWER* side_coefficient);
+                    rightFront.setPower(-SIDE_POWER* side_coefficient);
+                    rightBack.setPower(SIDE_POWER* side_coefficient);
                 }
                 break;
         }

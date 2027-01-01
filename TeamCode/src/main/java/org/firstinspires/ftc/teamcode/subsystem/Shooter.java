@@ -10,8 +10,6 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.event.EventBus;
-import org.firstinspires.ftc.teamcode.event.RobotEvent;
-import org.firstinspires.ftc.teamcode.event.events.ShootPollenEvent;
 
 @Config
 public class Shooter implements Subsystem {

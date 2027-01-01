@@ -13,7 +13,12 @@ import java.util.Set;
 public class DriveByGamepadCommand implements Command {
     DriveTrain dt;
     GamepadManager gamepad1;
-    Set<Subsystem> set = new HashSet<>();
+    Set<Subsystem> set;
+
+    {
+        new HashSet<>();
+    }
+
     private final DriveTrain.DriveState state;
 
     public DriveByGamepadCommand(Robot robot) {

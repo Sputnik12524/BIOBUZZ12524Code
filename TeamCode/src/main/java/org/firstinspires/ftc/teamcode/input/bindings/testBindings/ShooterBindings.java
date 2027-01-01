@@ -1,7 +1,7 @@
-package org.firstinspires.ftc.teamcode.input.bindings.TestBindings;
+package org.firstinspires.ftc.teamcode.input.bindings.testBindings;
 
 import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.command.commands.TestCommand.ShootCommand;
+import org.firstinspires.ftc.teamcode.command.commands.testCommand.ShootCommand;
 import org.firstinspires.ftc.teamcode.input.BindingMode;
 import org.firstinspires.ftc.teamcode.input.GamepadManager;
 import org.firstinspires.ftc.teamcode.input.Binding;

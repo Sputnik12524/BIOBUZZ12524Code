@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.input.bindings.TestBindings.TransferBindings;
+import org.firstinspires.ftc.teamcode.input.bindings.testBindings.TransferBindings;
 import org.firstinspires.ftc.teamcode.util.LogPolicy;
 
 

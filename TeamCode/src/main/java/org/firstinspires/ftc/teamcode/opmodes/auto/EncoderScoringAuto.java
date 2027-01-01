@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes.auto;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -12,11 +13,10 @@ import org.firstinspires.ftc.teamcode.subsystem.Shooter;
 import org.firstinspires.ftc.teamcode.subsystem.Transfer;
 
 @Autonomous(name = "Auto1Scoring", group = "0")
+@Config
 public class EncoderScoringAuto extends LinearOpMode {
 
     public static double target = 51;
-    public static int wait_after_shoot = 300;
-    public static int wait_before_shoot = 200;
     DriveTrain dt;
     Shooter sh;
     Transfer tr;

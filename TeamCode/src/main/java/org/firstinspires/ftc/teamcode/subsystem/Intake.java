@@ -8,7 +8,6 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.event.EventBus;
-import org.firstinspires.ftc.teamcode.event.events.IntakePollenEvent;
 
 @Config
 public class Intake implements Subsystem {
@@ -40,7 +39,6 @@ public class Intake implements Subsystem {
     }
 
     public Intake(HardwareMap hardwareMap) {
-        this.eventBus = eventBus;
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         servo = hardwareMap.get(Servo.class, "intakeServo");
     }

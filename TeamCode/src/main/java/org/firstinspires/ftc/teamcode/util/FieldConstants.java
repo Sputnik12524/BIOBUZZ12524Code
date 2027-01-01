@@ -4,7 +4,7 @@ package org.firstinspires.ftc.teamcode.util;
  * BIOBUZZ field geometry in inches, in the Pedro Visualizer coordinate system.
  * Origin: bottom-left inside corner viewed from the audience. +X right, +Y toward scoring.
  * Heading: 0 degrees along +X, positive counterclockwise.
- * Field size: https://github.com/Pedro-Pathing/Visualizer/blob/main/src/config/defaults.ts
+ * Field size: <a href="https://github.com/Pedro-Pathing/Visualizer/blob/main/src/config/defaults.ts">...</a>
  * Targets: FIRST BIOBUZZ Competition Manual, figures 9-8 to 9-10 and 9-17.
  */
 public final class FieldConstants {

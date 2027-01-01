@@ -1,5 +1,4 @@
 package org.firstinspires.ftc.teamcode.opmodes;
-import com.pedropathing.math.Pose;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;

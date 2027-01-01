@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.input.bindings.TestBindings;
+package org.firstinspires.ftc.teamcode.input.bindings.testBindings;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.command.commands.DriveTrainCommand;
