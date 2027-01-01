@@ -18,13 +18,15 @@ public class Shooter implements Subsystem {
 
     public final DcMotorEx shooterRight;
     public final Servo angleAdjuster;
+    public static double DELTA_VELO = 5;
+    public static double NORMAL_VELO = 49.5;
 
     VoltageSensor batteryVoltage;
 
     public static double targetVelo = 0;
     public static double adjPose = 0.2; // max 0.285
     public static double POWER = 0.725;
-    public static double VELOCITY = 49.5;
+    public static double VELOCITY = 48;
     public static double DELTA_VELOCITY = 4;
     final double TICKS_PER_REV = 28;
     double RPS = 50;
@@ -53,7 +55,7 @@ public class Shooter implements Subsystem {
         angleAdjuster = hardwareMap.get(Servo.class, "adjuster");
 
         batteryVoltage = hardwareMap.voltageSensor.iterator().next();
-        shooterRight.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooterRight.setDirection(DcMotorSimple.Direction.FORWARD);
         this.hardwareMap = hardwareMap;
     }
 
@@ -150,5 +152,8 @@ public class Shooter implements Subsystem {
         } else {
             return false;
         }
+    }
+    public boolean shotPollens() {
+        return NORMAL_VELO - convertTicksToRPS(shooterRight.getVelocity()) >= DELTA_VELO;
     }
 }

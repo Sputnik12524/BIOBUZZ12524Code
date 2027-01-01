@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystem;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -9,22 +10,32 @@ import com.qualcomm.robotcore.hardware.IMU;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.event.EventBus;
 
+@Config
 public class DriveTrain implements Subsystem {
     public enum Directions {
         LEFT, RIGHT, FORWARD, BACK
     }
 
-    public static double POSITION_FOR_SHOOT = 0.08; //При тесте подошло 0.08, но был 1 блокиратор. Нужен тест для второго
+    public static double POSITION_FOR_SHOOT = 0.06; //При тесте подошло 0.08, но был 1 блокиратор. Нужен тест для второго
     public static double POSITION_FOR_REMOVAL = 0;
+    public static double side_coefficient = 1.1;
     final static double POWER = .5;
+    final static double SIDE_POWER = .2;
     public static double multiplier = 1;
     public double power_main = 1;
     public double power_rotate = 1;
     public double power_side = 1;
 
+
+    public double target = 0;
+    double error = 0;
+    public double heading = 0;
+    public static double kP = 0.0001;
+
+
     IMU imu;
 
-    public enum DriveState {IDLE, BLOCKER_FOR_SHOT, DRIVE, SLOW_DRIVE}
+    public enum DriveState {IDLE, BLOCKER_FOR_SHOT, DRIVE, SLOW_DRIVE, DRIVE_AIMING}
 
     public DriveState state = DriveState.IDLE;
     static final double PULSES = 537.7;
@@ -94,23 +105,19 @@ public class DriveTrain implements Subsystem {
     @Override
     public void update() {
         switch (state) {
-//            case IDLE:
-//                stopMotors();
-//                blockerFront.setPosition(POSITION_FOR_REMOVAL);
-//                blockerBack.setPosition(POSITION_FOR_REMOVAL);
-//                break;
-//
-//            case BLOCKER_FOR_SHOT:
-//                stopMotors();
-//                blockerFront.setPosition(POSITION_FOR_SHOOT);
-//                blockerBack.setPosition(POSITION_FOR_SHOOT);
-//                break;
-
+            case IDLE:
+                stopMotors();
+                break;
             case DRIVE:
                 multiplier = 1;
                 break;
             case SLOW_DRIVE:
                 multiplier = 0.5;
+                break;
+            case DRIVE_AIMING:
+                error = findNearestError(target - leftFront.getCurrentPosition());
+                heading = error*kP;
+                setPower(power_main, power_side, heading);
                 break;
         }
     }
@@ -122,10 +129,10 @@ public class DriveTrain implements Subsystem {
     }
 
     public void setPower(double main, double side, double rotation) {
-        leftFront.setPower(multiplier * (main + side + rotation));
-        leftBack.setPower(multiplier * (main - side + rotation));
-        rightFront.setPower(multiplier * (main - side - rotation));
-        rightBack.setPower(multiplier * (main + side - rotation));
+        leftFront.setPower(multiplier * (main + side* side_coefficient + rotation));
+        leftBack.setPower(multiplier * (main - side* side_coefficient + rotation));
+        rightFront.setPower(multiplier * (main - side* side_coefficient - rotation));
+        rightBack.setPower(multiplier * (main + side* side_coefficient - rotation));
     }
 
     public void setState(DriveState state) {
@@ -167,18 +174,18 @@ public class DriveTrain implements Subsystem {
         switch (direction) {
             case LEFT:
                 while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
-                    leftFront.setPower(-POWER);
-                    leftBack.setPower(POWER);
-                    rightFront.setPower(POWER);
-                    rightBack.setPower(-POWER);
+                    leftFront.setPower(-SIDE_POWER* side_coefficient);
+                    leftBack.setPower(SIDE_POWER* side_coefficient);
+                    rightFront.setPower(SIDE_POWER* side_coefficient);
+                    rightBack.setPower(-SIDE_POWER* side_coefficient);
                 }
                 break;
             case RIGHT:
                 while (leftBack.getCurrentPosition() <= centiToPulses(distance)) {
-                    leftFront.setPower(POWER);
-                    leftBack.setPower(-POWER);
-                    rightFront.setPower(-POWER);
-                    rightBack.setPower(POWER);
+                    leftFront.setPower(SIDE_POWER* side_coefficient);
+                    leftBack.setPower(-SIDE_POWER* side_coefficient);
+                    rightFront.setPower(-SIDE_POWER* side_coefficient);
+                    rightBack.setPower(SIDE_POWER* side_coefficient);
                 }
                 break;
         }
@@ -194,14 +201,14 @@ public class DriveTrain implements Subsystem {
                 leftBack.setPower(-POWER);
                 rightFront.setPower(POWER);
                 rightBack.setPower(POWER);
-                while (getHeading() <= degrees) ;
+                while (getHeading() >= degrees) ;
                 break;
             case RIGHT:
                 leftFront.setPower(POWER);
                 leftBack.setPower(POWER);
                 rightFront.setPower(-POWER);
                 rightBack.setPower(-POWER);
-                while (getHeading() >= degrees) ;
+                while (getHeading() <= degrees) ;
                 break;
         }
         stopMotors();
@@ -213,6 +220,11 @@ public class DriveTrain implements Subsystem {
 
     public double getHeading() {
         return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+    }
+
+
+    public double findNearestError(double e) {
+        return AngleUnit.normalizeDegrees(e);
     }
 
 }

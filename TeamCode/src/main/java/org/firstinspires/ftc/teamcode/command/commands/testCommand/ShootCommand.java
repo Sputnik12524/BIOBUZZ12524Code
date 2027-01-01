@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.command.commands.TestCommand;
+package org.firstinspires.ftc.teamcode.command.commands.testCommand;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.command.Command;

@@ -77,6 +77,7 @@ public class Scheduler {
 
             try {
                 command.initialize();
+                logger.logCommand(command, Logger.CommandState.INITIALIZED, this.getClass());
             } catch (Exception e) {
                 logger.logException(e, this.getClass());
 

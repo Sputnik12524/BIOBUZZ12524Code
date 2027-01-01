@@ -13,12 +13,17 @@ import java.util.Set;
 public class DriveByGamepadCommand implements Command {
     DriveTrain dt;
     GamepadManager gamepad1;
-    Set<Subsystem> set = new HashSet<>();
+    Set<Subsystem> set;
+
+    {
+        new HashSet<>();
+    }
+
     private final DriveTrain.DriveState state;
 
     public DriveByGamepadCommand(Robot robot) {
         this.dt = robot.dt;
-        this.state = dt.state;
+        this.state = DriveTrain.DriveState.DRIVE;
         gamepad1 = robot.gamepad1;
         set = Set.of(dt);
     }
@@ -30,7 +35,6 @@ public class DriveByGamepadCommand implements Command {
 
     @Override
     public void end(boolean interrupted) {
-
     }
 
     @Override

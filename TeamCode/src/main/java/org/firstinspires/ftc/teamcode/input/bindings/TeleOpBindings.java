@@ -1,13 +1,12 @@
 package org.firstinspires.ftc.teamcode.input.bindings;
 
 import org.firstinspires.ftc.teamcode.Robot;
-import org.firstinspires.ftc.teamcode.command.commands.DriveTrainCommand;
+import org.firstinspires.ftc.teamcode.command.commands.DriveTrainAimingCommand;
 import org.firstinspires.ftc.teamcode.command.commands.IntakeCommand;
-import org.firstinspires.ftc.teamcode.command.commands.TestCommand.ShootCommand;
-import org.firstinspires.ftc.teamcode.command.commands.TestCommand.TransferCommand;
+import org.firstinspires.ftc.teamcode.command.commands.testCommand.ShootCommand;
+import org.firstinspires.ftc.teamcode.command.commands.testCommand.TransferCommand;
 import org.firstinspires.ftc.teamcode.input.Binding;
 import org.firstinspires.ftc.teamcode.input.BindingMode;
-import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
 import org.firstinspires.ftc.teamcode.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.subsystem.Shooter;
 import org.firstinspires.ftc.teamcode.subsystem.Transfer;
@@ -23,8 +22,8 @@ public class TeleOpBindings extends Binding {
     public void configure() {
         bind(
                 robot.gamepad1.dpadDown,
-                BindingMode.TOGGLE,
-                () -> new DriveTrainCommand(robot, DriveTrain.DriveState.SLOW_DRIVE)
+               BindingMode.PRESS,
+                () -> new DriveTrainAimingCommand(robot)
         );
         bind(
                 robot.gamepad1.A,
@@ -33,13 +32,8 @@ public class TeleOpBindings extends Binding {
         );
         bind(
                 robot.gamepad1.B,
-                BindingMode.TOGGLE,
+                BindingMode.HELD,
                 () -> new IntakeCommand(robot, Intake.STATES.OUT)
-        );
-        bind(
-                robot.gamepad1.X,
-                BindingMode.TOGGLE,
-                () -> new IntakeCommand(robot, Intake.STATES.IN_FLOWER)
         );
 
         bind(
