@@ -76,9 +76,6 @@ public class Intake implements Subsystem {
                 setServoPose(POSITION_UPPER);
                 break;
             case IN:
-                if(tookPollen()) {
-                    eventBus.publish(new IntakePollenEvent());
-                }
                 setServoPose(POSITION_UPPER);
                 intake.setPower(POWER_IN);
                 break;
@@ -87,9 +84,6 @@ public class Intake implements Subsystem {
                 intake.setPower(POWER_OUT);
                 break;
             case IN_FLOWER:
-                if(tookPollen()) {
-                    eventBus.publish(new IntakePollenEvent());
-                }
                 switchOnFlower();
                 intake.setPower(POWER_IN);
                 break;

@@ -36,7 +36,6 @@ public class EncoderScoringAutoBLUE extends LinearOpMode {
         tr = new Transfer(hardwareMap);
         in = new Intake(hardwareMap);
         timer = new ElapsedTime();
-        tr.closeServo();
         sh.setTargetVelo(target);
         dt.init();
         sh.init();
@@ -56,17 +55,17 @@ public class EncoderScoringAutoBLUE extends LinearOpMode {
         in.moveIntake(Intake.Power.IN);
         tr.openServo();
 
-        dt.moveForwardByCenti(20, DriveTrain.Directions.FORWARD);
+        dt.moveForwardByCenti(25, DriveTrain.Directions.FORWARD);
         timer.reset();
         while (timer.milliseconds() <= 6000) ;
-        tr.setTarget(30);
-        tr.moveByVelo();
+        tr.openServo();
+        tr.setPower(1);
 
         in.moveIntake(Intake.Power.STOP);
         timer.reset();
         while (timer.milliseconds() <= 5000) ;
         dt.moveSideByCenti(80, DriveTrain.Directions.LEFT);
-        dt.moveForwardByCenti(140, DriveTrain.Directions.FORWARD);
+        dt.moveForwardByCenti(135, DriveTrain.Directions.FORWARD);
         dt.moveSideByCenti(10, DriveTrain.Directions.LEFT);
         pinpoint.update();
         OpModeStorage.autonomousEndPose = pinpoint.getPosition();

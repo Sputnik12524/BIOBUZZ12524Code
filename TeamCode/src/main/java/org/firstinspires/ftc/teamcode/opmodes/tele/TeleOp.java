@@ -11,10 +11,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.command.commands.DriveByGamepadCommand;
 import org.firstinspires.ftc.teamcode.input.bindings.TeleOpBindings;
-import org.firstinspires.ftc.teamcode.opmodes.OpModeStorage;
-import org.firstinspires.ftc.teamcode.subsystem.Pinpoint;
-import org.firstinspires.ftc.teamcode.subsystem.DriveTrain;
-import org.firstinspires.ftc.teamcode.subsystem.Pinpoint;
+
 import org.firstinspires.ftc.teamcode.util.LogPolicy;
 import org.firstinspires.ftc.teamcode.util.PoseSaver;
 
@@ -62,6 +59,7 @@ public class TeleOp extends LinearOpMode {
             t.addData("Velocity", robot.sh.getVelocityUpper());
             t.update();
         }
+        robot.logger.close();
 
     }
 }

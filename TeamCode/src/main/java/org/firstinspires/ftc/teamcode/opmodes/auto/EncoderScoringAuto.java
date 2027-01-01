@@ -15,6 +15,8 @@ import org.firstinspires.ftc.teamcode.subsystem.Transfer;
 public class EncoderScoringAuto extends LinearOpMode {
 
     public static double target = 51;
+    public static int wait_after_shoot = 300;
+    public static int wait_before_shoot = 200;
     DriveTrain dt;
     Shooter sh;
     Transfer tr;
@@ -51,8 +53,8 @@ public class EncoderScoringAuto extends LinearOpMode {
         dt.moveForwardByCenti(20, DriveTrain.Directions.FORWARD);
         timer.reset();
         while (timer.milliseconds() <= 6000) ;
-        tr.setTarget(30);
-        tr.moveByVelo();
+        tr.openServo();
+        tr.setPower(1);
 
         in.moveIntake(Intake.Power.STOP);
         timer.reset();

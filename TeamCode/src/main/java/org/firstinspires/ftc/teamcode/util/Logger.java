@@ -19,7 +19,7 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
 public class Logger implements AutoCloseable {
-    public enum CommandState {SCHEDULED, FINISHED, INTERRUPTED, REJECTED}
+    public enum CommandState {SCHEDULED, FINISHED, INTERRUPTED, REJECTED, INITIALIZED}
 
     File sessionDirectory;
 
@@ -72,8 +72,8 @@ public class Logger implements AutoCloseable {
 
         @Override
         public String getLog() {
-            return "[ " + timestamp + " ]" + " Class:" + aClass + " | " + " Command: "
-                    + command + " | State: " + state;
+            return "[ " + timestamp + " ]" + " Class:" + aClass.getSimpleName() + " | " + " Command: "
+                    + command.getClass().getSimpleName() + " | State: " + state;
         }
     }
 
@@ -87,8 +87,8 @@ public class Logger implements AutoCloseable {
 
         @Override
         public String getLog() {
-            return "[ " + timestamp + " ]" + " Class:" + aClass + " | " + " Event: "
-                    + event;
+            return "[ " + timestamp + " ]" + " Class:" + aClass.getSimpleName() + " | " + " Event: "
+                    + event.getClass().getSimpleName();
         }
     }
 

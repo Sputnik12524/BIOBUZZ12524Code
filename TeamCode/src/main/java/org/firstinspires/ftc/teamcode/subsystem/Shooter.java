@@ -28,7 +28,7 @@ public class Shooter implements Subsystem {
     public static double targetVelo = 0;
     public static double adjPose = 0.2; // max 0.285
     public static double POWER = 0.725;
-    public static double VELOCITY = 49.5;
+    public static double VELOCITY = 48;
     public static double DELTA_VELOCITY = 4;
     final double TICKS_PER_REV = 28;
     double RPS = 50;
@@ -87,9 +87,6 @@ public class Shooter implements Subsystem {
                 setAdjusterPose(adjPose);
                 break;
             case SHOOTING_VELO:
-                if (shotPollens()) {
-                    eventBus.publish(new ShootPollenEvent());
-                }
                 batteryVoltage = hardwareMap.voltageSensor.iterator().next();
                 setPIDFCoefficients(shooterRight, pidfCoefficients);
                 setTargetVelo(VELOCITY);
