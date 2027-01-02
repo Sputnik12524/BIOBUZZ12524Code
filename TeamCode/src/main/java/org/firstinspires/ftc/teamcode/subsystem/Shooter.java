@@ -18,7 +18,7 @@ public class Shooter implements Subsystem {
 
     public final DcMotorEx shooterRight;
     public final Servo angleAdjuster;
-    public static double DELTA_VELO = 5;
+    public static double PROSADKA_VELO = 5;
     public static double NORMAL_VELO = 49.5;
 
     VoltageSensor batteryVoltage;
@@ -154,6 +154,6 @@ public class Shooter implements Subsystem {
         }
     }
     public boolean shotPollens() {
-        return NORMAL_VELO - convertTicksToRPS(shooterRight.getVelocity()) >= DELTA_VELO;
+        return NORMAL_VELO - convertTicksToRPS(shooterRight.getVelocity()) >= PROSADKA_VELO;
     }
 }
